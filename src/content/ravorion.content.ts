@@ -13,9 +13,11 @@ export interface RavorionContent {
   disclosure: string;
   teaser: {
     title: string;
-    src: string;
+    /** YouTube video id. */
+    id: string;
+    videoTitle: string;
     poster: string;
-    unsupported: string;
+    playLabel: string;
   };
   featuresTitle: string;
   features: Array<{ title: string; description: string }>;
@@ -37,9 +39,10 @@ export const ravorionContent: RavorionContent = {
   disclosure: "Orion, Atlas and Raven are fictional AI characters, not real people. Their faces and voices are computer-generated.",
   teaser: {
     title: "Watch the Teaser",
-    src: "/videos/ravorion-teaser.mp4",
+    id: "XUCxtOzykH8",
+    videoTitle: "RAVORION | AI Characters Who Turn On Their Cameras (Official Teaser)",
     poster: "/images/ravorion/video-call.webp",
-    unsupported: "Your browser cannot play this video.",
+    playLabel: "Play the RAVORION teaser",
   },
   featuresTitle: "What You Can Do",
   features: [

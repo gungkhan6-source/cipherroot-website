@@ -1,5 +1,6 @@
 import Image from "next/image";
 import PlatformChips from "@/components/games/PlatformChips";
+import YouTubeVideo from "@/components/media/YouTubeVideo";
 import { ravorionContent, type RavorionContent } from "@/content/ravorion.content";
 import type { PlatformRelease } from "@/types/catalog";
 
@@ -10,8 +11,8 @@ type Props = {
 };
 
 /**
- * /apps/ravorion: introduction, the self-hosted teaser, features and the
- * planned platforms. The video only loads when the visitor presses play.
+ * /apps/ravorion: introduction, the teaser, features and the
+ * planned platforms. The YouTube player only loads when the visitor presses play.
  */
 export default function RavorionDetail({ image, releases, content = ravorionContent }: Props) {
   const { teaser, platforms } = content;
@@ -45,17 +46,14 @@ export default function RavorionDetail({ image, releases, content = ravorionCont
 
         <section aria-labelledby="ravorion-teaser-title" className="mt-12 sm:mt-16">
           <h2 id="ravorion-teaser-title" className="sr-only">{teaser.title}</h2>
-          <video
-            controls
-            playsInline
-            preload="none"
+          <YouTubeVideo
+            id={teaser.id}
+            title={teaser.videoTitle}
             poster={teaser.poster}
-            aria-label={`${content.title} teaser`}
-            className="aspect-video w-full rounded-3xl border border-line bg-black shadow-2xl shadow-violet-950/40"
-          >
-            <source src={teaser.src} type="video/mp4" />
-            {teaser.unsupported}
-          </video>
+            playLabel={teaser.playLabel}
+            sizes="(min-width: 1152px) 1088px, 100vw"
+            className="shadow-2xl shadow-violet-950/40"
+          />
           <p className="mt-4 text-center text-sm leading-6 text-ink-muted">{content.disclosure}</p>
         </section>
 
