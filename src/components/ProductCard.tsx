@@ -55,7 +55,11 @@ export default function ProductCard({ app, platforms }: Props) {
 
       <div className="mt-4 flex justify-center">
         {platforms ? (
-          <span className="inline-flex items-center gap-2 rounded-full bg-success/15 px-4 py-1 text-sm font-medium text-green-400">
+          <span
+            className={`inline-flex items-center gap-2 rounded-full px-4 py-1 text-sm font-medium ${
+              available ? "bg-success/15 text-green-400" : "bg-warning/15 text-yellow-400"
+            }`}
+          >
             <span aria-hidden="true">●</span>
             {platforms.badge}
           </span>

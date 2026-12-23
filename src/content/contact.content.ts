@@ -94,7 +94,7 @@ export const contactContent: ContactContent = {
     githubTitle: "GitHub",
     githubLabel: "github.com/gungkhan6-source",
     youtubeTitle: "YouTube",
-    youtubeLabel: "@CipherRootSoftware",
+    youtubeLabel: "@Kryove-e1h",
     whatsappTitle: "WhatsApp",
     whatsappLabel: "Chat on WhatsApp",
     addressTitle: "Address",

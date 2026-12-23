@@ -148,7 +148,7 @@ export const siteConfig: SiteConfig = {
   },
 
   github: "https://github.com/gungkhan6-source",
-  youtube: "https://www.youtube.com/@CipherRootSoftware",
+  youtube: "https://www.youtube.com/@Kryove-e1h",
   instagram: "https://www.instagram.com/novarecstudio/",
   playStore:
     "https://play.google.com/store/apps/details?id=com.gunner.dns&pcampaignid=web_share",
@@ -157,7 +157,7 @@ export const siteConfig: SiteConfig = {
     { name: "GitHub", href: "https://github.com/gungkhan6-source", external: true },
     {
       name: "YouTube",
-      href: "https://www.youtube.com/@CipherRootSoftware",
+      href: "https://www.youtube.com/@Kryove-e1h",
       external: true,
     },
     {
@@ -214,10 +214,11 @@ export const siteConfig: SiteConfig = {
     products: [
       { label: "Gunner DNS", href: "/apps/gunner-dns" },
       { label: "NovaRec Studio", href: "/apps/novarec" },
-      { label: "Retro Pixel Football", href: "/games/retro-pixel-football" },
+      { label: "RAVORION", href: "/apps/ravorion" },
+      { label: "Woklume", href: "/games/woklume" },
+      { label: "Neon Break", href: "/games/neon-break" },
       { label: "NovaRec Voice V1", href: "/apps/novarec-voice" },
       { label: "NovaRec Lyric Studio", href: "/apps/novarec-lyric-studio" },
-      { label: "Inferno Pool", href: "/games/inferno-pool" },
     ],
 
     company: [
@@ -253,7 +254,10 @@ export const siteConfig: SiteConfig = {
     "Android",
     "Gunner DNS",
     "NovaRec",
-    "Retro Pixel Football",
+    "Woklume",
+    "Chinese Restaurant Simulator",
+    "Neon Break",
+    "RAVORION",
     "Privacy",
     "Security",
     "Indie Games",

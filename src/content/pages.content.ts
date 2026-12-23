@@ -19,10 +19,10 @@ export interface AppsPageContent extends ListingPageContent {
 export const appsPageContent: AppsPageContent = {
   metaTitle: "Applications",
   metaDescription:
-    "Explore CipherRoot Android applications, including Gunner DNS and NovaRec Studio.",
+    "Explore CipherRoot applications, including Gunner DNS, NovaRec Studio and RAVORION, the AI video chat.",
   badge: "Products",
   title: "Applications",
-  description: "Explore CipherRoot Android Applications.",
+  description: "Explore CipherRoot applications for Android, web and PC.",
   heroCta: {
     label: "Explore apps",
     href: "#apps-list",
@@ -43,7 +43,7 @@ export interface GamesPageContent extends ListingPageContent {
 export const gamesPageContent: GamesPageContent = {
   metaTitle: "Indie Games",
   metaDescription:
-    "Explore indie games in development at CipherRoot Software, including Inferno Pool, a real-time multiplayer 8-ball pool game with a live global chat.",
+    "Explore indie games in development at CipherRoot Software, including Woklume: Chinese Restaurant Simulator and Neon Break: 3D Multiplayer Pool.",
   badge: "Games",
   title: "Indie Games",
   description: "Explore our indie games currently in development.",

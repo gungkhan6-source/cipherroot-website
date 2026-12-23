@@ -3,15 +3,15 @@ import { notFound } from "next/navigation";
 import PageShell from "@/components/ui/PageShell";
 import SectionTitle from "@/components/SectionTitle";
 import ProductCard, { type ProductCardPlatforms } from "@/components/ProductCard";
-import InfernoPoolShowcase from "@/components/games/InfernoPoolShowcase";
-import InfernoPoolDetail from "@/components/games/InfernoPoolDetail";
+import GameShowcase from "@/components/games/GameShowcase";
+import GameDetail from "@/components/games/GameDetail";
 import OfferingDetail from "@/components/OfferingDetail";
 import { games } from "@/data/products";
 import { digitalProducts } from "@/data/offerings";
 import { pageMetadata } from "@/lib/metadata";
 import { moduleVisibility } from "@/lib/modules";
 import { gamesPageContent } from "@/content/pages.content";
-import { infernoPoolContent } from "@/content/infernoPool.content";
+import { gameShowcases } from "@/content/gameShowcases.content";
 import { ImmersiveGamesHero } from "@/integrations/immersive";
 
 type Props = {
@@ -20,8 +20,7 @@ type Props = {
 
 /**
  * /games (listing) and /games/[slug] (game) in one optional catch-all route,
- * like /services. Every game, including Retro Pixel Football, comes from the
- * catalog; per-game metadata overrides live in its `seo` field. While Games
+ * like /services. Every game comes from the catalog; per-game metadata overrides live in its `seo` field. While Games
  * is hidden or empty no page is generated, so the URLs are a real 404.
  */
 export const dynamicParams = false;
@@ -34,20 +33,25 @@ export function generateStaticParams() {
   return [{ slug: [] }, ...games.map((game) => ({ slug: [game.slug] }))];
 }
 
-// Inferno Pool is released on several platforms: its card shows each one and
-// links to the showcase below the list.
-const infernoPool = digitalProducts.find((item) => item.slug === "inferno-pool");
+// Games with showcase copy: the card lists every platform and links to the
+// showcase below the list; the detail page is the full showcase.
+const showcases = gameShowcases.flatMap((content) => {
+  const item = digitalProducts.find((product) => product.slug === content.slug);
+  return item ? [{ content, releases: item.releases }] : [];
+});
 
-const infernoPoolPlatforms: ProductCardPlatforms | undefined = infernoPool && {
-  badge: infernoPoolContent.card.badge,
-  releases: infernoPool.releases,
-  comingSoon: infernoPoolContent.platforms.comingSoon,
-  label: `${infernoPool.name} ${infernoPoolContent.platforms.platformsLabel.toLowerCase()}`,
-  showcase: { href: `#${infernoPoolContent.anchor}`, label: infernoPoolContent.card.showcaseLabel },
-};
+function platformsFor(slug: string): ProductCardPlatforms | undefined {
+  const showcase = showcases.find((entry) => entry.content.slug === slug);
+  if (!showcase) return undefined;
 
-function platformsFor(slug: string) {
-  return slug === infernoPool?.slug ? infernoPoolPlatforms : undefined;
+  const { content, releases } = showcase;
+  return {
+    badge: content.card.badge,
+    releases,
+    comingSoon: content.platforms.comingSoon,
+    label: `${content.name} ${content.platforms.platformsLabel.toLowerCase()}`,
+    showcase: { href: `#${content.anchor}`, label: content.card.showcaseLabel },
+  };
 }
 
 function findGame(slug?: string[]) {
@@ -121,7 +125,9 @@ export default async function GamesPage({ params }: Props) {
 
           </section>
 
-          {infernoPool && <InfernoPoolShowcase releases={infernoPool.releases} />}
+          {showcases.map(({ content, releases }) => (
+            <GameShowcase key={content.slug} content={content} releases={releases} />
+          ))}
 
         </main>
       );
@@ -147,7 +153,9 @@ export default async function GamesPage({ params }: Props) {
           ))}
         </div>
 
-        {infernoPool && <InfernoPoolShowcase releases={infernoPool.releases} embedded />}
+        {showcases.map(({ content, releases }) => (
+          <GameShowcase key={content.slug} content={content} releases={releases} embedded />
+        ))}
 
       </PageShell>
     );
@@ -159,9 +167,10 @@ export default async function GamesPage({ params }: Props) {
     notFound();
   }
 
-  // Inferno Pool has its own page: hero, the playable web game, showcase.
-  if (infernoPool && product.slug === infernoPool.slug) {
-    return <InfernoPoolDetail releases={infernoPool.releases} />;
+  const showcase = showcases.find((entry) => entry.content.slug === product.slug);
+
+  if (showcase) {
+    return <GameDetail content={showcase.content} releases={showcase.releases} />;
   }
 
   return (

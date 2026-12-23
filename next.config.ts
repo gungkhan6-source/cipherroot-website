@@ -27,6 +27,14 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
+  // Games that are no longer listed: old links lead to the games page.
+  async redirects() {
+    return [
+      { source: "/games/inferno-pool", destination: "/games", permanent: false },
+      { source: "/games/retro-pixel-football", destination: "/games", permanent: false },
+    ];
+  },
+
   async headers() {
     return [
       {

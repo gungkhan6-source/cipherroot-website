@@ -65,32 +65,32 @@ export const offerings: CatalogItem[] = [
   },
 
   {
-    id: "retro-pixel-football",
-    slug: "retro-pixel-football",
-    name: "Retro Pixel Football",
+    id: "ravorion",
+    slug: "ravorion",
+    name: "RAVORION",
     kind: "product",
-    category: "game",
-    tagline: "Coming Soon",
+    category: "saas",
+    tagline: "AI Characters on Video Chat",
     description:
-      "Fast arcade football experience inspired by the legendary 90's pixel football classics.",
+      "Live video chat with AI characters. Orion, Atlas and Raven turn on their cameras, talk to you and even to each other.",
     longDescription:
-      "Inspired by legendary 90's football games. Fast gameplay, pixel graphics and arcade action.",
-    image: "/images/pixel-football.webp",
-    featured: false,
-    href: "/games/retro-pixel-football",
+      "RAVORION is a live video chat with fictional AI characters. Orion, Atlas and Raven turn on their cameras, listen, answer out loud and talk to each other. Coming soon to the web and Google Play.",
+    image: "/images/ravorion.webp",
     seo: {
-      description:
-        "Inspired by legendary 90’s football games. Fast gameplay, pixel graphics and arcade action.",
-      image: "/opengraph-image",
+      image: "/images/ravorion/video-call.webp",
     },
-    developmentVideo: {
-      title: "Retro Pixel Football Game Development Update | Devlog # 1",
-      url: "https://www.youtube.com/watch?v=i5c_nbnqtw4",
-    },
+    featured: true,
+    href: "/apps/ravorion",
     releases: [
       {
+        platform: "web",
+        label: "Web",
+        status: "coming-soon",
+        ctaLabel: "Coming Soon",
+      },
+      {
         platform: "android",
-        label: "Android",
+        label: "Google Play",
         status: "coming-soon",
         ctaLabel: "Coming Soon",
       },
@@ -98,24 +98,22 @@ export const offerings: CatalogItem[] = [
   },
 
   {
-    id: "inferno-pool",
-    slug: "inferno-pool",
-    name: "Inferno Pool",
+    id: "woklume",
+    slug: "woklume",
+    name: "Woklume: Chinese Restaurant Simulator",
     kind: "product",
     category: "game",
-    tagline: "Online Multiplayer Pool Game",
+    tagline: "Chinese Restaurant Simulator",
     description:
-      "An online multiplayer 8-ball pool game with real-time gameplay, in-game chat, responsive controls and fast-paced matches.",
+      "Run your own Chinese restaurant on the lake: cook in the wok, hire staff, serve guests and grow your business.",
     longDescription:
-      "Inferno Pool is an online multiplayer pool game currently in development. It combines real-time multiplayer matches, an in-game chat system, smooth ball physics and competitive arcade-style 8-ball gameplay. Releases on web game portals and mobile platforms are planned.",
-    image: "/images/inferno-pool.png",
+      "Woklume is a 3D Chinese restaurant simulator. Order supplies, hire your team, cook classic dishes, serve your guests and grow a small dining hall into a famous restaurant. Coming soon to Google Play, the web and PC.",
+    image: "/images/woklume.webp",
     seo: {
-      description:
-        "Inferno Pool is a real-time multiplayer 8-ball pool game with a live global chat, private rooms, bot matches and responsive mobile controls. Coming soon to Google Play, Yandex Games, PixiDust and Facebook Instant Games.",
-      image: "/images/inferno-pool/inferno-pool-gameplay.webp",
+      image: "/images/woklume/key-art.webp",
     },
-    featured: false,
-    href: "/games/inferno-pool",
+    featured: true,
+    href: "/games/woklume",
     // None of these is released yet: no store URLs until a platform is live.
     releases: [
       {
@@ -126,19 +124,46 @@ export const offerings: CatalogItem[] = [
       },
       {
         platform: "web",
-        label: "Yandex Games",
+        label: "Web Browser",
         status: "coming-soon",
         ctaLabel: "Coming Soon",
       },
       {
+        platform: "windows",
+        label: "Windows / PC",
+        status: "coming-soon",
+        ctaLabel: "Coming Soon",
+      },
+    ],
+  },
+
+  {
+    id: "neon-break",
+    slug: "neon-break",
+    name: "Neon Break: 3D Multiplayer Pool",
+    kind: "product",
+    category: "game",
+    tagline: "3D Multiplayer Pool",
+    description:
+      "3D billiards in a neon club: pick your character, line up your shot and play against the bot or other players.",
+    longDescription:
+      "Neon Break is a 3D multiplayer pool game set in a neon club. Pick your character, line up your shot and play against the bot or other players. Coming soon to the web and Google Play.",
+    image: "/images/neon-break.webp",
+    seo: {
+      image: "/images/neon-break/key-art.webp",
+    },
+    featured: true,
+    href: "/games/neon-break",
+    releases: [
+      {
         platform: "web",
-        label: "PixiDust",
+        label: "Web Browser",
         status: "coming-soon",
         ctaLabel: "Coming Soon",
       },
       {
-        platform: "web",
-        label: "Facebook Instant Games",
+        platform: "android",
+        label: "Google Play",
         status: "coming-soon",
         ctaLabel: "Coming Soon",
       },

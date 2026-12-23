@@ -4,6 +4,9 @@ import PageShell from "@/components/ui/PageShell";
 import SectionTitle from "@/components/SectionTitle";
 import ProductCard from "@/components/ProductCard";
 import OfferingDetail from "@/components/OfferingDetail";
+import RavorionDetail from "@/components/apps/RavorionDetail";
+import { digitalProducts } from "@/data/offerings";
+import { ravorionContent } from "@/content/ravorion.content";
 import { apps } from "@/data/products";
 import { softwareApplicationJsonLd } from "@/lib/jsonLd";
 import { pageMetadata } from "@/lib/metadata";
@@ -133,15 +136,31 @@ export default async function AppsPage({ params }: Props) {
     notFound();
   }
 
+  const jsonLd = (
+    <script
+      type="application/ld+json"
+      dangerouslySetInnerHTML={{
+        __html: JSON.stringify(softwareApplicationJsonLd(product)),
+      }}
+    />
+  );
+
+  // RAVORION has its own page with the teaser video.
+  if (product.slug === ravorionContent.slug) {
+    const releases = digitalProducts.find((item) => item.slug === product.slug)?.releases ?? [];
+
+    return (
+      <>
+        {jsonLd}
+        <RavorionDetail image={product.image} releases={releases} />
+      </>
+    );
+  }
+
   return (
     <PageShell>
 
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{
-          __html: JSON.stringify(softwareApplicationJsonLd(product)),
-        }}
-      />
+      {jsonLd}
 
       <OfferingDetail product={product} />
 
