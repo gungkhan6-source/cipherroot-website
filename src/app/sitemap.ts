@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { siteConfig } from "@/lib/siteConfig";
+import { novarecPrivacyPath } from "@/content/novarec.content";
 import { posts } from "@/data/posts";
 import { moduleVisibility, visibleProducts } from "@/lib/modules";
 import { portfolioItems, services } from "@/data/offerings";
@@ -96,6 +97,15 @@ export default function sitemap(): MetadataRoute.Sitemap {
       url: `${siteConfig.url}/privacy-policy`,
       priority: 0.4,
     },
+
+    ...(moduleVisibility.apps
+      ? [
+          {
+            url: `${siteConfig.url}${novarecPrivacyPath}`,
+            priority: 0.4,
+          },
+        ]
+      : []),
 
     {
       url: `${siteConfig.url}/terms-of-service`,

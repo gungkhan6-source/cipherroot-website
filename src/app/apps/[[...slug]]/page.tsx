@@ -4,8 +4,10 @@ import PageShell from "@/components/ui/PageShell";
 import SectionTitle from "@/components/SectionTitle";
 import ProductCard from "@/components/ProductCard";
 import OfferingDetail from "@/components/OfferingDetail";
+import NovarecWindows from "@/components/apps/NovarecWindows";
 import RavorionDetail from "@/components/apps/RavorionDetail";
 import { digitalProducts } from "@/data/offerings";
+import { novarecWindowsContent } from "@/content/novarec.content";
 import { ravorionContent } from "@/content/ravorion.content";
 import { apps } from "@/data/products";
 import { softwareApplicationJsonLd } from "@/lib/jsonLd";
@@ -163,6 +165,8 @@ export default async function AppsPage({ params }: Props) {
       {jsonLd}
 
       <OfferingDetail product={product} />
+
+      {product.slug === novarecWindowsContent.slug && <NovarecWindows />}
 
     </PageShell>
   );
