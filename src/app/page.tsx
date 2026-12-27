@@ -8,6 +8,7 @@ import { ImmersiveHero } from "@/integrations/immersive";
 import Stats from "../components/Stats";
 import Products from "../components/Products";
 import BookSection from "../components/book/BookSection";
+import { lipstickBookContent } from "@/content/book.content";
 import WhyCipherRoot from "../components/WhyCipherRoot";
 import LatestArticles from "../components/LatestArticles";
 import ServicesSection from "../components/ServicesSection";
@@ -36,6 +37,7 @@ export default function Home() {
       {moduleVisibility.services && <ServicesSection />}
       {visibleProducts.length > 0 && <Products />}
       <BookSection />
+      <BookSection id="lipstick-book" content={lipstickBookContent} />
       {moduleVisibility.portfolio && <PortfolioSection />}
       <WhyCipherRoot />
       {moduleVisibility.gallery && <GallerySection />}

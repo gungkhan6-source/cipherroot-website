@@ -6,15 +6,16 @@ import { bookContent, type BookContent } from "@/content/book.content";
 
 type Props = {
   content?: BookContent;
+  id?: string;
 };
 
 /** The e-book on the home page. */
-export default function BookSection({ content = bookContent }: Props) {
+export default function BookSection({ content = bookContent, id = "book" }: Props) {
   return (
-    <Section id="book" surface="1">
+    <Section id={id} surface="1">
       <div className="grid items-center gap-10 md:grid-cols-[minmax(0,18rem)_1fr] md:gap-16">
 
-        <Link href="/book" tabIndex={-1} aria-hidden="true" className="mx-auto w-56 sm:w-64 md:w-full">
+        <Link href={content.path} tabIndex={-1} aria-hidden="true" className="mx-auto w-56 sm:w-64 md:w-full">
           <Image
             src={content.cover}
             alt=""
@@ -35,7 +36,7 @@ export default function BookSection({ content = bookContent }: Props) {
             <BookActions content={content} />
           </div>
 
-          <Link href="/book" className="mt-6 inline-block text-brand-light transition hover:text-ink">
+          <Link href={content.path} className="mt-6 inline-block text-brand-light transition hover:text-ink">
             {content.learnMore} <span aria-hidden="true">→</span>
           </Link>
         </div>

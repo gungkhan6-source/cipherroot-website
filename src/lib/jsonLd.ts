@@ -120,10 +120,10 @@ export function bookJsonLd(book: BookContent) {
     name: book.title,
     alternateName: book.subtitle,
     description: book.metaDescription,
-    url: `${siteConfig.url}/book`,
+    url: `${siteConfig.url}${book.path}`,
     image: `${siteConfig.url}${book.cover}`,
     bookFormat: "https://schema.org/EBook",
-    numberOfPages: 80,
+    numberOfPages: book.pageCount,
     inLanguage: "en",
 
     publisher: {

@@ -89,6 +89,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
     },
 
     {
+      url: `${siteConfig.url}/book/her-lipstick-kept-turning-pink`,
+      priority: 0.9,
+    },
+
+    {
       url: `${siteConfig.url}/about`,
       priority: 0.8,
     },
