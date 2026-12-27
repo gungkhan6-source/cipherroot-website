@@ -42,6 +42,21 @@ const nextConfig: NextConfig = {
         source: "/:path*",
         headers: securityHeaders,
       },
+
+      // ZeroGol (public/play/zerogol): Unity files are stored brotli-compressed, so the
+      // browser unpacks them itself. Their ?v= changes with every new build.
+      ...[
+        { file: "WebGL.data.unityweb", type: "application/octet-stream" },
+        { file: "WebGL.framework.js.unityweb", type: "application/javascript" },
+        { file: "WebGL.wasm.unityweb", type: "application/wasm" },
+      ].map(({ file, type }) => ({
+        source: `/play/zerogol/Build/${file}`,
+        headers: [
+          { key: "Content-Encoding", value: "br" },
+          { key: "Content-Type", value: type },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      })),
     ];
   },
 };

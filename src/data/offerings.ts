@@ -99,6 +99,35 @@ export const offerings: CatalogItem[] = [
   },
 
   {
+    id: "zerogol",
+    slug: "zerogol",
+    name: "ZeroGol: Zero-Gravity Football",
+    kind: "product",
+    category: "game",
+    tagline: "Zero-Gravity Neon Football",
+    description:
+      "Neon football without gravity: fly, dash and shoot in fast 3 v 3 matches. Free in your browser.",
+    longDescription:
+      "ZeroGol is neon football without gravity. Fly through a glass arena above the city, pass, dodge and shoot in three-minute 3 v 3 matches against the computer. Play free in your browser on a PC or a phone.",
+    image: "/images/zerogol.webp",
+    seo: {
+      image: "/images/zerogol/key-art.webp",
+    },
+    featured: true,
+    href: "/games/zerogol",
+    // The game itself is static: public/play/zerogol (copied by ZeroGol/Tools/siteye_koy.py).
+    releases: [
+      {
+        platform: "web",
+        label: "Web Browser",
+        status: "released",
+        storeUrl: "/play/zerogol/index.html",
+        ctaLabel: "Play Free",
+      },
+    ],
+  },
+
+  {
     id: "woklume",
     slug: "woklume",
     name: "Woklume: Chinese Restaurant Simulator",

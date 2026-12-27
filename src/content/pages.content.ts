@@ -43,10 +43,10 @@ export interface GamesPageContent extends ListingPageContent {
 export const gamesPageContent: GamesPageContent = {
   metaTitle: "Indie Games",
   metaDescription:
-    "Explore indie games in development at CipherRoot Software, including Woklume: Chinese Restaurant Simulator and Neon Break: 3D Multiplayer Pool.",
+    "Play ZeroGol, zero-gravity neon football, free in your browser, and explore indie games in development at CipherRoot Software: Woklume: Chinese Restaurant Simulator and Neon Break: 3D Multiplayer Pool.",
   badge: "Games",
   title: "Indie Games",
-  description: "Explore our indie games currently in development.",
+  description: "Play ZeroGol free in your browser and explore the games we are working on.",
   heroCta: {
     label: "Explore games",
     href: "#games-list",

@@ -82,7 +82,7 @@ export function softwareApplicationJsonLd(product: Product) {
       url: siteConfig.url,
     },
 
-    ...(product.playstore ? { downloadUrl: product.playstore } : {}),
+    ...(product.playstore ? { downloadUrl: new URL(product.playstore, siteConfig.url).href } : {}),
   };
 }
 

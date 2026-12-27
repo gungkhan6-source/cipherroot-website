@@ -15,6 +15,10 @@ type Props = {
  */
 export default function GameDetail({ releases, content }: Props) {
   const theme = gameThemes[content.theme];
+  // Playable games start from here; the others lead to their trailer.
+  const mainAction =
+    content.play ??
+    (content.videos && { href: `#${content.videos.anchor}`, label: content.videos.watchTrailer });
 
   return (
     <main id="main-content" className="bg-surface-3 text-ink">
@@ -27,7 +31,11 @@ export default function GameDetail({ releases, content }: Props) {
 
         <div className="relative mx-auto grid max-w-7xl gap-12 px-6 sm:px-8 lg:grid-cols-[1fr_1.15fr] lg:items-center">
           <div>
-            <span className="inline-flex items-center gap-2 rounded-full bg-warning/15 px-4 py-1 text-sm font-medium text-yellow-400">
+            <span
+              className={`inline-flex items-center gap-2 rounded-full px-4 py-1 text-sm font-medium ${
+                content.play ? "bg-success/15 text-green-400" : "bg-warning/15 text-yellow-400"
+              }`}
+            >
               <span aria-hidden="true">●</span>
               {content.card.badge}
             </span>
@@ -43,12 +51,14 @@ export default function GameDetail({ releases, content }: Props) {
               {content.description}
             </p>
 
-            <a
-              href={`#${content.videos.anchor}`}
-              className={`mt-8 inline-flex w-full items-center justify-center gap-3 whitespace-nowrap rounded-xl ${theme.button} px-7 py-4 text-lg font-bold text-ink shadow-lg transition  sm:w-auto`}
-            >
-              {content.videos.watchTrailer}
-            </a>
+            {mainAction && (
+              <a
+                href={mainAction.href}
+                className={`mt-8 inline-flex w-full items-center justify-center gap-3 whitespace-nowrap rounded-xl ${theme.button} px-7 py-4 text-lg font-bold text-ink shadow-lg transition  sm:w-auto`}
+              >
+                {mainAction.label}
+              </a>
+            )}
           </div>
 
           <div className={`relative aspect-video overflow-hidden rounded-3xl border shadow-2xl ${theme.heroImage}`}>

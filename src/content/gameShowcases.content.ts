@@ -37,7 +37,14 @@ export interface GameShowcaseContent {
   keyArt: { src: string; alt: string };
   featuresTitle: string;
   features: string[];
-  videos: {
+  /** A game that runs in the browser: the main button starts it. */
+  play?: { href: string; label: string };
+  /** How to play, one group per device. */
+  controls?: {
+    title: string;
+    groups: { title: string; items: { input: string; action: string }[] }[];
+  };
+  videos?: {
     /** In-page anchor of the videos (without "#"). */
     anchor: string;
     title: string;
@@ -64,6 +71,111 @@ export interface GameShowcaseContent {
     showcaseLabel: string;
   };
 }
+
+const zerogol: GameShowcaseContent = {
+  slug: "zerogol",
+  theme: "neon",
+  name: "ZeroGol",
+  anchor: "zerogol",
+  eyebrow: "Play now in your browser",
+  title: "ZEROGOL",
+  subtitle: "Zero-Gravity Neon Football",
+  description:
+    "Football has left the ground. Fly through a glass arena high above a neon city, chase a glowing ball and score from any angle you like. Matches are 3 v 3 and last three minutes, and your teammates and rivals are played by the computer. Free, with nothing to install and no account.",
+  keyArt: {
+    src: "/images/zerogol/key-art.webp",
+    alt: "ZeroGol title art with two glowing players and a neon football in front of a goal above the city",
+  },
+  featuresTitle: "Features",
+  features: [
+    "3 v 3 Matches in Three Minutes",
+    "Fly in Every Direction",
+    "Three Difficulty Levels",
+    "Charged Shots and Wall Bounces",
+    "Passes, Boosts and Dodges",
+    "Earn Coins in Every Match",
+    "Colours, Trails and Goal Effects",
+    "On PC and on Your Phone",
+  ],
+  play: { href: "/play/zerogol/index.html", label: "Play Free" },
+  controls: {
+    title: "How to Play",
+    groups: [
+      {
+        title: "On a PC",
+        items: [
+          { input: "Mouse", action: "Turn the camera" },
+          { input: "W A S D", action: "Fly where you look" },
+          { input: "Left mouse or F", action: "Hold to glide to the ball and charge, release to shoot" },
+          { input: "Q or middle mouse", action: "Pass" },
+          { input: "E or right mouse", action: "Steal the ball, or dodge when you have it" },
+          { input: "Shift", action: "Boost" },
+          { input: "Space / C", action: "Up / down" },
+          { input: "P or Esc", action: "Pause" },
+        ],
+      },
+      {
+        title: "On a phone (held sideways)",
+        items: [
+          { input: "Left thumb", action: "Fly" },
+          { input: "Swipe on the right", action: "Turn the camera" },
+          { input: "KICK", action: "Hold to charge, release to shoot" },
+          { input: "PASS", action: "Pass to a teammate, who gives it back" },
+          { input: "DASH", action: "Steal the ball, or dodge when you have it" },
+          { input: "BOOST", action: "Fly faster" },
+          { input: "UP / DOWN", action: "Climb or drop" },
+        ],
+      },
+    ],
+  },
+  gallery: {
+    title: "ZeroGol gallery",
+    images: [
+      {
+        src: "/images/zerogol/goal.webp",
+        alt: "Teal player next to the ball inside the orange goal under the word GOAL",
+        caption: "Goal! The ball is over the line.",
+      },
+      {
+        src: "/images/zerogol/strike.webp",
+        alt: "Teal player kicking the ball in front of the orange goal while two rivals close in",
+        caption: "A shot with two rivals in the way.",
+      },
+      {
+        src: "/images/zerogol/close-range.webp",
+        alt: "Teal player with the ball right beside the orange goal",
+        caption: "One step from the goal.",
+      },
+      {
+        src: "/images/zerogol/run-up.webp",
+        alt: "Teal player flying towards the goal with a coloured trail behind the ball",
+        caption: "Flying at the goal with the ball.",
+      },
+      {
+        src: "/images/zerogol/dodge.webp",
+        alt: "Teal player passing a rival in front of the goal under the word DODGED",
+        caption: "Dodged: past the defender.",
+      },
+      {
+        src: "/images/zerogol/phone.webp",
+        alt: "ZeroGol on a phone with the kick, pass, dash and boost buttons on the screen",
+        caption: "The same match on a phone.",
+      },
+    ],
+  },
+  platforms: {
+    title: "Platforms",
+    description: "ZeroGol runs in the browser on a PC or a phone. The first start downloads about 16 MB.",
+    comingSoon: "Coming Soon",
+    platformsLabel: "Platforms",
+  },
+  detailHref: "/games/zerogol",
+  detailLabel: "More About ZeroGol",
+  card: {
+    badge: "Play Free",
+    showcaseLabel: "View Showcase",
+  },
+};
 
 const woklume: GameShowcaseContent = {
   slug: "woklume",
@@ -235,4 +347,4 @@ const neonBreak: GameShowcaseContent = {
   },
 };
 
-export const gameShowcases: GameShowcaseContent[] = [woklume, neonBreak];
+export const gameShowcases: GameShowcaseContent[] = [zerogol, woklume, neonBreak];

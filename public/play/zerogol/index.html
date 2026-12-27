@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>ZeroGol | CipherRoot Software</title>
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.cipherrootsoftware.com/games/zerogol">
+  <link rel="icon" href="/favicon.ico">
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; overscroll-behavior: none; background: #03060f; touch-action: none;
+      -webkit-user-select: none; -moz-user-select: none; -ms-user-select: none; user-select: none; -webkit-touch-callout: none; -webkit-tap-highlight-color: transparent; }
+    #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #03060f; outline: none; }
+    #loader { position: fixed; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 50% 45%, #0b2f45 0%, #060d1e 55%, #03060f 100%); font: 800 clamp(34px, 8vw, 72px) Arial, sans-serif; letter-spacing: 6px; text-align: center;
+      color: #19d9ff; text-shadow: 0 0 18px #19d9ffaa, 0 0 50px #ff4dd888; }
+    #loader .bar { width: min(60vw, 420px); height: 8px; margin: 22px auto 0; background: #ffffff1c; border-radius: 4px; overflow: hidden; }
+    #loader .fill { width: 0; height: 100%; background: linear-gradient(90deg, #19d9ff, #ff4dd8); transition: width .2s; }
+    #turn { position: fixed; inset: 0; display: none; place-items: center; background: #03060ff2; z-index: 5; }
+    #turn svg { width: 34vw; max-width: 190px; }
+    @media (orientation: portrait) and (pointer: coarse) { #turn { display: grid; } }
+  </style>
+  <script>window.ZG_PLATFORM = "web";</script>
+  
+  <script src="portal.js?v=a783f1ee56"></script>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="loader"><div>ZEROGOL<div class="bar"><div class="fill" id="fill"></div></div></div></div>
+  <div id="turn"><svg viewBox="0 0 100 100" fill="none" stroke="#19d9ff" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"><rect x="12" y="38" width="76" height="42" rx="7"/><path d="M26 26a30 30 0 0 1 46-4M74 10v13H61" stroke="#ff4dd8"/></svg></div>
+  <script>
+    addEventListener('contextmenu', function (e) { e.preventDefault(); });
+    addEventListener('keydown', function (e) { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Tab'].indexOf(e.key) >= 0) e.preventDefault(); });
+    var canvas = document.getElementById('unity-canvas'), V = "?v=a783f1ee56";
+    var config = {
+      dataUrl: "Build/WebGL.data.unityweb" + V, frameworkUrl: "Build/WebGL.framework.js.unityweb" + V, codeUrl: "Build/WebGL.wasm.unityweb" + V,
+      streamingAssetsUrl: "StreamingAssets", companyName: "CipherRoot", productName: "ZeroGol", productVersion: "1.1",
+      devicePixelRatio: Math.min(window.devicePixelRatio || 1, 1.5)
+    };
+    var s = document.createElement('script');
+    s.src = "Build/WebGL.loader.js" + V;
+    s.onload = function () {
+      window.ZGPortal.init().then(function () {
+        return createUnityInstance(canvas, config, function (p) { document.getElementById('fill').style.width = Math.round(p * 100) + '%'; });
+      }).then(function (inst) { window.unityInstance = inst; document.getElementById('loader').remove(); canvas.focus(); })
+        .catch(function (e) { console.error(e); });
+    };
+    document.body.appendChild(s);
+    canvas.addEventListener('pointerdown', function () { canvas.focus(); });
+  </script>
+</body>
+</html>
