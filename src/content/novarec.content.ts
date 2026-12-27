@@ -22,13 +22,13 @@ export const novarecWindowsContent = {
     { src: "/images/novarec/windows-record.webp", alt: "NovaRec Studio recording a game in 1080p at 60 frames per second", caption: "Record your screen in up to 4K" },
     { src: "/images/novarec/windows-gallery.webp", alt: "NovaRec Studio gallery with screen, live and replay recordings", caption: "Play, trim and convert recordings in one place" },
     { src: "/images/novarec/windows-live.webp", alt: "NovaRec Studio live page with YouTube, Twitch and custom RTMP options", caption: "Stream to YouTube, Twitch or your own server" },
-    { src: "/images/novarec/windows-convert.webp", alt: "NovaRec Studio converter with vertical Shorts layouts", caption: "Turn videos into vertical Shorts in one click" },
+    { src: "/images/novarec/windows-convert.webp", alt: "NovaRec Studio converter with vertical Shorts layouts", caption: "Convert videos up to 4K or turn them into vertical Shorts" },
   ],
   features: [
     { title: "Screen and game recording", description: "Record in up to 4K with system sound, your microphone and a camera overlay." },
     { title: "Instant replay", description: "Keep the last moments in memory and save them with one key." },
     { title: "Live streaming", description: "Stream to YouTube, Twitch or your own RTMP server and record at the same time." },
-    { title: "Gallery and converter", description: "Trim, convert and turn recordings into vertical Shorts." },
+    { title: "4K video converter", description: "Convert videos to 4K UHD (3840×2160), 1080p, 720p, square or vertical Shorts, and save them as MP4, MKV, WebM, GIF or MP3." },
   ],
   youtube: {
     title: "How NovaRec Studio Uses Your YouTube Account",

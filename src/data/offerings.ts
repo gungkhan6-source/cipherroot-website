@@ -40,9 +40,9 @@ export const offerings: CatalogItem[] = [
     category: "tool",
     tagline: "Mobile & Desktop Screen Recorder",
     description:
-      "Professional screen recorder for creators, gameplay, tutorials and high quality recording.",
+      "Professional screen recorder for creators, gameplay and tutorials, with a video converter up to 4K.",
     longDescription:
-      "Professional screen recorder designed for creators, gamers and educators. Available now on Android via Google Play and on Windows via the Microsoft Store.",
+      "Professional screen recorder designed for creators, gamers and educators. Available now on Android via Google Play and on Windows via the Microsoft Store. Both editions include a video converter with output up to 4K UHD (3840×2160).",
     image: "/images/novarec.webp",
     featured: true,
     href: "/apps/novarec",
