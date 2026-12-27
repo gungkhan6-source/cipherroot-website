@@ -6,7 +6,7 @@ What if you could tear down that complex web and replace it with a single, light
 
 Enter NovaRec Studio — a powerful, all-in-one screen recording and live streaming solution built from the ground up for the modern content creator.
 
-Stream. Record. Convert. Your ultimate studio is almost here.
+Stream. Record. Convert. Your ultimate studio is here.
 
 
 
@@ -41,9 +41,7 @@ The philosophy behind NovaRec Studio is simple: bring the essential tools that c
 
 By merging high-performance gameplay capture, multi-platform live streaming, intelligent audio management, and post-production file conversion into one sleek Windows app, NovaRec Studio cuts down the time spent wrestling with software so you can spend more time doing what you do best—creating.
 
-## The Next Creator Studio Is Almost Here
-We are currently putting the final touches on the software, optimizing the rendering engines, and ensuring the interface feels just right for its upcoming release. NovaRec Studio is coming soon to Windows, and it’s ready to change the way you stream, record, and convert your content.
+## Available Now on the Microsoft Store
+NovaRec Studio for Windows is out. It is free, adds no watermark and needs no account to record.
 
-Stay tuned for our upcoming launch, and get ready to elevate your production value to the next level.
-
-Want to be the first to know when NovaRec Studio drops? Bookmark our site, follow our development updates, and prepare to experience the next generation of content creation tools! 🎥✨
+[Get NovaRec Studio from the Microsoft Store](https://apps.microsoft.com/detail/9MTV6FDDQP1V), or see the features and screenshots on the [NovaRec Studio page](/apps/novarec).

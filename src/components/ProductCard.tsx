@@ -12,7 +12,8 @@ import PlatformChips from "@/components/games/PlatformChips";
 export type ProductCardItem = Pick<
   Product,
   "name" | "image" | "status" | "description" | "href" | "button" | "playstore"
->;
+> &
+  Partial<Pick<Product, "otherStores">>;
 
 /**
  * Optional per-platform availability for an offering released on several
@@ -90,7 +91,7 @@ export default function ProductCard({ app, platforms }: Props) {
         />
       )}
 
-      <div className="mt-8 flex flex-col gap-4 sm:mt-10 xl:flex-row xl:justify-center">
+      <div className="mt-8 flex flex-col gap-4 sm:mt-10 xl:flex-row xl:flex-wrap xl:justify-center">
 
         <Link
           href={app.href}
@@ -127,6 +128,19 @@ export default function ProductCard({ app, platforms }: Props) {
             {app.button}
           </button>
         )}
+
+        {!platforms && app.otherStores?.map((store) => (
+          <a
+            key={store.url}
+            href={store.url}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label={uiContent.actions.storeLabel(app.name, store.label)}
+            className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-brand px-4 py-3 text-sm font-medium text-ink transition hover:bg-brand-hover xl:w-auto xl:text-base"
+          >
+            {store.label}
+          </a>
+        ))}
 
       </div>
 

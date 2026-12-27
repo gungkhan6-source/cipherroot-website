@@ -42,7 +42,7 @@ export const offerings: CatalogItem[] = [
     description:
       "Professional screen recorder for creators, gameplay, tutorials and high quality recording.",
     longDescription:
-      "Professional screen recorder designed for creators, gamers and educators. Available now on Android via Google Play, with PC edition currently in development.",
+      "Professional screen recorder designed for creators, gamers and educators. Available now on Android via Google Play and on Windows via the Microsoft Store.",
     image: "/images/novarec.webp",
     featured: true,
     href: "/apps/novarec",
@@ -58,8 +58,9 @@ export const offerings: CatalogItem[] = [
       {
         platform: "windows",
         label: "Windows / PC",
-        status: "coming-soon",
-        ctaLabel: "Coming Soon",
+        status: "released",
+        storeUrl: "https://apps.microsoft.com/detail/9MTV6FDDQP1V",
+        ctaLabel: "Microsoft Store",
       },
     ],
   },

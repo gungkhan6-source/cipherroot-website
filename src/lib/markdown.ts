@@ -4,16 +4,16 @@ export type Block =
   | { type: "list"; items: string[] }
   | { type: "image"; src: string; alt: string; width: number; height: number };
 
-/** A run of inline text; `strong` marks a **bold** span. */
-export type Inline = { text: string; strong: boolean };
+/** A run of inline text; `strong` marks a **bold** span, `href` a [link](url). */
+export type Inline = { text: string; strong: boolean; href?: string };
 
 /**
  * Minimal markdown parser.
  *
  * The blog content only uses ATX headings, plain paragraphs, simple
- * unordered lists, **bold** spans and standalone images written as
- * `![alt](/path.avif "1536x1024")` (the size avoids layout shift) — no links
- * or code fences — so a full markdown library would be unnecessary weight.
+ * unordered lists, **bold** spans, [links](url) and standalone images written as
+ * `![alt](/path.avif "1536x1024")` (the size avoids layout shift) — no code
+ * fences — so a full markdown library would be unnecessary weight.
  * If richer syntax is ever needed, replace this file.
  *
  * Heading levels are shifted down one step so the page <h1> stays unique.
@@ -88,15 +88,15 @@ export function parseMarkdown(source: string): Block[] {
   return blocks;
 }
 
-/** Splits text into plain and **bold** runs; unmatched "**" stays literal. */
+/** Splits text into plain, **bold** and [link](url) runs; anything unmatched stays literal. */
 export function parseInline(text: string): Inline[] {
   const parts: Inline[] = [];
-  const pattern = /\*\*(.+?)\*\*/g;
+  const pattern = /\*\*(.+?)\*\*|\[([^\]]+)\]\((https:\/\/[^\s)]+|\/[^\s)]*)\)/g;
   let last = 0;
 
   for (const match of text.matchAll(pattern)) {
     if (match.index > last) parts.push({ text: text.slice(last, match.index), strong: false });
-    parts.push({ text: match[1], strong: true });
+    parts.push(match[1] ? { text: match[1], strong: true } : { text: match[2], strong: false, href: match[3] });
     last = match.index + match[0].length;
   }
 

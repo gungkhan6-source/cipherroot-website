@@ -38,7 +38,7 @@ export default function OfferingDetail({ product }: Props) {
           {product.longDescription}
         </p>
 
-        <div className="mt-10 flex flex-col gap-4 sm:flex-row">
+        <div className="mt-10 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
 
           {product.playstore ? (
             <a
@@ -60,6 +60,19 @@ export default function OfferingDetail({ product }: Props) {
               {product.button}
             </button>
           )}
+
+          {product.otherStores.map((store) => (
+            <a
+              key={store.url}
+              href={store.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={uiContent.actions.storeLabel(product.name, store.label)}
+              className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-brand px-6 py-4 font-semibold transition hover:bg-brand-hover sm:w-auto"
+            >
+              {store.label}
+            </a>
+          ))}
 
           <Link
             href="/contact"

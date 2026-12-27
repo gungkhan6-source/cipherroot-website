@@ -13,7 +13,17 @@ export const novarecWindowsContent = {
   slug: "novarec",
   title: "NovaRec Studio for Windows",
   description:
-    "The Windows edition records your screen and games, streams live and edits your videos on your own computer. Coming soon.",
+    "The Windows edition records your screen and games, streams live and edits your videos on your own computer. It is free on the Microsoft Store, with no watermark and no account required.",
+  store: {
+    label: "Get it from Microsoft Store",
+    href: "https://apps.microsoft.com/detail/9MTV6FDDQP1V",
+  },
+  screenshots: [
+    { src: "/images/novarec/windows-record.webp", alt: "NovaRec Studio recording a game in 1080p at 60 frames per second", caption: "Record your screen in up to 4K" },
+    { src: "/images/novarec/windows-gallery.webp", alt: "NovaRec Studio gallery with screen, live and replay recordings", caption: "Play, trim and convert recordings in one place" },
+    { src: "/images/novarec/windows-live.webp", alt: "NovaRec Studio live page with YouTube, Twitch and custom RTMP options", caption: "Stream to YouTube, Twitch or your own server" },
+    { src: "/images/novarec/windows-convert.webp", alt: "NovaRec Studio converter with vertical Shorts layouts", caption: "Turn videos into vertical Shorts in one click" },
+  ],
   features: [
     { title: "Screen and game recording", description: "Record in up to 4K with system sound, your microphone and a camera overlay." },
     { title: "Instant replay", description: "Keep the last moments in memory and save them with one key." },

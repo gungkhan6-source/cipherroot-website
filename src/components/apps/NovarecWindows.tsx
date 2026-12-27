@@ -1,15 +1,43 @@
+import Image from "next/image";
 import Link from "next/link";
+import { uiContent } from "@/content/ui.content";
 import { novarecPrivacyPath, novarecWindowsContent } from "@/content/novarec.content";
 
 /** Windows edition on /apps/novarec: features and why a YouTube account can be connected. */
 export default function NovarecWindows() {
-  const { title, description, features, youtube } = novarecWindowsContent;
+  const { title, description, store, screenshots, features, youtube } = novarecWindowsContent;
 
   return (
     <div className="mt-20 sm:mt-28">
       <section aria-labelledby="novarec-windows-title">
         <h2 id="novarec-windows-title" className="text-balance text-2xl font-bold sm:text-3xl">{title}</h2>
         <p className="mt-4 max-w-3xl text-pretty leading-8 text-ink-muted">{description}</p>
+        <a
+          href={store.href}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label={uiContent.actions.storeLabel(title, "Microsoft Store")}
+          className="mt-8 inline-flex w-full items-center justify-center rounded-xl bg-brand px-6 py-4 font-semibold transition hover:bg-brand-hover sm:w-auto"
+        >
+          {store.label}
+        </a>
+        <ul className="mt-10 grid gap-6 sm:grid-cols-2">
+          {screenshots.map((shot) => (
+            <li key={shot.src}>
+              <figure>
+                <Image
+                  src={shot.src}
+                  alt={shot.alt}
+                  width={1600}
+                  height={900}
+                  sizes="(min-width: 1280px) 600px, (min-width: 640px) 50vw, 100vw"
+                  className="h-auto w-full rounded-2xl border border-line"
+                />
+                <figcaption className="mt-3 text-sm text-ink-muted">{shot.caption}</figcaption>
+              </figure>
+            </li>
+          ))}
+        </ul>
         <ul className="mt-8 grid gap-4 sm:grid-cols-2">
           {features.map((feature) => (
             <li key={feature.title} className="rounded-2xl border border-line bg-card p-6">

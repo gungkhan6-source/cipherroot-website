@@ -156,6 +156,6 @@ export const homeContent: HomeContent = {
     badge: "Download",
     title: "Download Our Products",
     description:
-      "Released apps are available on Google Play. Products still in development are marked Coming Soon.",
+      "Released apps are available on Google Play and the Microsoft Store. Products still in development are marked Coming Soon.",
   },
 };

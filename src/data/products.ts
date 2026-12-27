@@ -17,6 +17,8 @@ export type Product = {
   href: string;
   button: string;
   playstore?: string;
+  /** Every further released store, after the primary one in playstore. */
+  otherStores: { label: string; url: string }[];
   developmentVideo?: DevelopmentVideo;
   seo?: CatalogSeo;
 };
@@ -43,6 +45,11 @@ function toLegacyProduct(item: DigitalProductItem): Product {
     button:
       primaryRelease?.ctaLabel ?? (isAvailable ? "Download" : "Coming Soon"),
     playstore: primaryRelease?.storeUrl,
+    otherStores: item.releases.flatMap((release) =>
+      release !== primaryRelease && release.status === "released" && release.storeUrl
+        ? [{ label: release.ctaLabel ?? release.label, url: release.storeUrl }]
+        : [],
+    ),
     developmentVideo: item.developmentVideo,
     seo: item.seo,
   };

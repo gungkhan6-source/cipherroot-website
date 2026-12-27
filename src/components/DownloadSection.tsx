@@ -35,7 +35,7 @@ export default function DownloadSection({ content = homeContent.downloadCta }: P
                 {product.tagline}
               </p>
 
-              <div className="mt-8 flex flex-col gap-4 sm:mt-10 xl:flex-row">
+              <div className="mt-8 flex flex-col gap-4 sm:mt-10 xl:flex-row xl:flex-wrap">
 
                 {product.playstore ? (
                   <a
@@ -67,6 +67,19 @@ export default function DownloadSection({ content = homeContent.downloadCta }: P
                     </button>
                   </>
                 )}
+
+                {product.otherStores.map((store) => (
+                  <a
+                    key={store.url}
+                    href={store.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    aria-label={uiContent.actions.storeLabel(product.name, store.label)}
+                    className="inline-flex w-full items-center justify-center whitespace-nowrap rounded-xl bg-brand px-4 py-3 text-sm font-semibold transition-all duration-300 hover:scale-105 hover:bg-brand-hover xl:w-auto xl:text-base"
+                  >
+                    {store.label}
+                  </a>
+                ))}
 
               </div>
 

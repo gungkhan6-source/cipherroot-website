@@ -18,11 +18,20 @@ type Props = {
   params: Promise<{ slug?: string[] }>;
 };
 
-/** Paragraph, list and heading text with its **bold** spans. */
+/** Paragraph, list and heading text with its **bold** spans and links. */
 function InlineText({ text }: { text: string }) {
   return parseInline(text).map((part, index) =>
     part.strong ? (
       <strong key={index} className="font-semibold text-ink">{part.text}</strong>
+    ) : part.href ? (
+      <Link
+        key={index}
+        href={part.href}
+        {...(part.href.startsWith("/") ? {} : { target: "_blank", rel: "noopener noreferrer" })}
+        className="font-semibold text-brand-light underline underline-offset-4 hover:text-ink"
+      >
+        {part.text}
+      </Link>
     ) : (
       part.text
     ),
