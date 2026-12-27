@@ -38,11 +38,11 @@ export const offerings: CatalogItem[] = [
     name: "NovaRec Studio",
     kind: "product",
     category: "tool",
-    tagline: "Mobile & Desktop Screen Recorder",
+    tagline: "Screen Recorder & Live Streaming",
     description:
-      "Professional screen recorder for creators, gameplay and tutorials, with a video converter up to 4K.",
+      "Record gameplay and tutorials, stream live to Twitch and YouTube, and convert video up to 4K. For Android and Windows.",
     longDescription:
-      "Professional screen recorder designed for creators, gamers and educators. Available now on Android via Google Play and on Windows via the Microsoft Store. Both editions include a video converter with output up to 4K UHD (3840×2160).",
+      "Professional screen recorder and live streaming app for creators, gamers and educators. Available now on Android via Google Play and on Windows via the Microsoft Store. Both editions stream live to Twitch and YouTube and include a video converter with output up to 4K UHD (3840×2160).",
     image: "/images/novarec.webp",
     featured: true,
     href: "/apps/novarec",
