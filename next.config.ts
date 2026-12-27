@@ -27,9 +27,10 @@ const nextConfig: NextConfig = {
     formats: ["image/avif", "image/webp"],
   },
 
-  // Games that are no longer listed: old links lead to the games page.
+  // Products that are no longer listed: old links lead to the list page.
   async redirects() {
     return [
+      { source: "/apps/novarec-voice", destination: "/apps", permanent: false },
       { source: "/games/inferno-pool", destination: "/games", permanent: false },
       { source: "/games/retro-pixel-football", destination: "/games", permanent: false },
     ];

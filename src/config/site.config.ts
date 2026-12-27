@@ -218,7 +218,6 @@ export const siteConfig: SiteConfig = {
       { label: "RAVORION", href: "/apps/ravorion" },
       { label: "Woklume", href: "/games/woklume" },
       { label: "Neon Break", href: "/games/neon-break" },
-      { label: "NovaRec Voice V1", href: "/apps/novarec-voice" },
       { label: "NovaRec Lyric Studio", href: "/apps/novarec-lyric-studio" },
     ],
 

@@ -172,30 +172,6 @@ export const offerings: CatalogItem[] = [
   },
 
   {
-    id: "novarec-voice",
-    slug: "novarec-voice",
-    name: "NovaRec Voice V1",
-    kind: "product",
-    category: "saas",
-    tagline: "AI Voice & Text-to-Speech Platform",
-    description:
-      "AI voice and text-to-speech platform for generating natural voices, creating personalized voice profiles and converting text into high-quality speech.",
-    longDescription:
-      "AI Voice & Text-to-Speech platform currently in V1 development. Planned capabilities include a natural AI voice library, personal voice cloning, multi-language speech generation (Turkish, English, German), in-browser listening and high-quality audio downloads.",
-    image: "/images/novarec-voice.png",
-    featured: false,
-    href: "/apps/novarec-voice",
-    releases: [
-      {
-        platform: "web",
-        label: "Web Platform",
-        status: "coming-soon",
-        ctaLabel: "Coming Soon",
-      },
-    ],
-  },
-
-  {
     id: "novarec-lyric-studio",
     slug: "novarec-lyric-studio",
     name: "NovaRec Lyric Studio",
