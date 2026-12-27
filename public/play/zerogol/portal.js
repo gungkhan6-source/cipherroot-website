@@ -80,7 +80,49 @@
     if (NAME === 'crazygames') return safe(function () { return sdk && sdk.user && sdk.user.systemInfo && sdk.user.systemInfo.locale; }) || '';
     return '';                                    // elsewhere the game starts in English
   }
+  // ---- our own site: rewarded units of the Yandex Advertising Network (only served on the approved domain)
+  var OWN = NAME === 'web' && (/(^|\.)cipherrootsoftware\.com$/.test(location.hostname) || !!window.ZG_ODUL_TEST), RTB = { desktop: 'R-A-20030613-5', touch: 'R-A-20030613-6' }, rtb = null;
+  // Inside the window on our own game page the ad belongs to that page, not to the frame.
+  var HOST = window; try { if (OWN && window.parent !== window && window.parent.yaContextCb) HOST = window.parent; } catch (e) { /* foreign page */ }
+  function loadRtb() {                            // fetched after the first match, so it never slows the start or the play
+    if (rtb) return rtb;
+    if (HOST !== window) return rtb = new Promise(function (ok) { HOST.yaContextCb.push(function () { ok(true); }); setTimeout(function () { ok(false); }, 4000); }).then(function (v) { if (!v) rtb = null; return v; });
+    window.yaContextCb = window.yaContextCb || [];
+    return rtb = new Promise(function (ok) {
+      window.yaContextCb.push(function () { ok(true); });
+      var s = document.createElement('script'); s.src = 'https://yandex.ru/ads/system/context.js'; s.async = true;
+      s.onerror = function () { rtb = null; ok(false); }; document.head.appendChild(s);
+    });
+  }
+  function ownRewarded(start, end) {
+    var c = document.getElementById('unity-canvas'), paid = false, failed = false, over = false, seen = false, clear = 0, t0 = performance.now(), poll = 0;
+    function covered() {
+      if (HOST !== window) {                      // middle of the visible part of our frame
+        var F = window.frameElement, r = F.getBoundingClientRect(), t = Math.max(r.top, 0), b = Math.min(r.bottom, HOST.innerHeight), q = b > t ? HOST.document.elementFromPoint((r.left + r.right) / 2, (t + b) / 2) : F;
+        return !!q && q !== F && !q.contains(F);
+      }
+      var e = document.elementFromPoint(innerWidth / 2, innerHeight / 2); return !!e && e !== c && e !== document.body && e !== document.documentElement; }
+    function finish() { if (over) return; over = true; clearInterval(poll); end(paid); }
+    // the unit has no close callback: the ad is over when the game canvas is back in the middle of the page
+    poll = setInterval(function () {
+      if (covered()) { clear = 0; if (!seen) { seen = true; start(); } return; }
+      if (seen || paid || failed) { if (++clear >= (paid || failed ? 2 : 8)) finish(); }
+      else if (performance.now() - t0 > 15000) finish();
+    }, 250);
+    // a full screen frame would hide an ad drawn on the page around it
+    var out = HOST !== window && HOST.document.fullscreenElement ? HOST.document.exitFullscreen().catch(function () {}) : null;
+    Promise.resolve(out).then(loadRtb).then(function (ok) {
+      var m = ok && HOST.Ya && HOST.Ya.Context && HOST.Ya.Context.AdvManager;
+      if (!m) { failed = true; return; }
+      var p = m.getPlatform && m.getPlatform() === 'desktop' ? 'desktop' : 'touch';
+      try { if (m.destroy) m.destroy({ blockId: RTB[p] }); } catch (e) { /* first call */ }
+      m.render({ blockId: RTB[p], type: 'rewarded', platform: p,
+        onRewarded: function (yes) { if (!yes) { failed = true; return; } if (paid) return; paid = true; if (over) lateReward(); },
+        onError: function (x) { console.warn('[portal] ad', x && x.type, x && x.code); if (!x || x.type !== 'warning') failed = true; } }, function () { failed = true; });
+    }).catch(function (e) { console.warn('[portal]', e); failed = true; });
+  }
   function rewardedOk() {
+    if (OWN) return true;
     if (!sdk) return false;
     // CrazyGames Basic Launch has no ads and forbids reward buttons that do nothing: switch on for Full Launch
     if (NAME === 'crazygames') return !!window.ZG_CG_ADS;
@@ -106,6 +148,7 @@
         return;
       }
       if (k === 'basla' && window.matchMedia('(pointer: fine)').matches && !document.pointerLockElement) safe(function () { return document.getElementById('unity-canvas').requestPointerLock(); });   // Unity alone waits for the next key or click
+      if (OWN && k === 'olay' && v === 'match_end') loadRtb();
       if (!sdk) return;
       if (k === 'hazir') { if (NAME === 'crazygames') safe(function () { sdk.game.loadingStop(); }); else if (NAME === 'yandex') safe(function () { sdk.features.LoadingAPI && sdk.features.LoadingAPI.ready(); }); }
       else if (k === 'basla') { if (NAME === 'crazygames') safe(function () { sdk.game.gameplayStart(); }); else if (NAME === 'yandex') safe(function () { sdk.features.GameplayAPI && sdk.features.GameplayAPI.start(); }); else if (NAME === 'pixidus') safe(function () { return sdk.analytics.logEvent('gameplay_start', {}); }); }
@@ -126,6 +169,7 @@
       if (!rewardedOk()) return Promise.resolve(false);
       return show(function (start, end) {
         var got = false;
+        if (OWN) return ownRewarded(start, end);
         if (NAME === 'crazygames') sdk.ad.requestAd('rewarded', { adStarted: start, adFinished: function () { end(true); }, adError: function () { end(false); } });
         else if (NAME === 'yandex') {
           // Yandex counts the view on its own time: onRewarded may come after onClose. Wait a moment, and pay even later than that.

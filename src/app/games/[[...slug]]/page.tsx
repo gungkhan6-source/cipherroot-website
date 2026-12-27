@@ -47,6 +47,7 @@ function platformsFor(slug: string): ProductCardPlatforms | undefined {
   const { content, releases } = showcase;
   return {
     badge: content.card.badge,
+    demo: content.demo,
     releases,
     comingSoon: content.platforms.comingSoon,
     label: `${content.name} ${content.platforms.platformsLabel.toLowerCase()}`,

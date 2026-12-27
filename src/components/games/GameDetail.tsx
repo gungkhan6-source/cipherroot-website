@@ -1,6 +1,8 @@
 import Image from "next/image";
 import type { GameShowcaseContent } from "@/content/gameShowcases.content";
 import type { PlatformRelease } from "@/types/catalog";
+import GameControls from "./GameControls";
+import GamePlayer from "./GamePlayer";
 import GameShowcase from "./GameShowcase";
 import { gameThemes } from "./gameThemes";
 
@@ -17,7 +19,7 @@ export default function GameDetail({ releases, content }: Props) {
   const theme = gameThemes[content.theme];
   // Playable games start from here; the others lead to their trailer.
   const mainAction =
-    content.play ??
+    (content.play && { href: "#play", label: content.play.label }) ??
     (content.videos && { href: `#${content.videos.anchor}`, label: content.videos.watchTrailer });
 
   return (
@@ -33,7 +35,7 @@ export default function GameDetail({ releases, content }: Props) {
           <div>
             <span
               className={`inline-flex items-center gap-2 rounded-full px-4 py-1 text-sm font-medium ${
-                content.play ? "bg-success/15 text-green-400" : "bg-warning/15 text-yellow-400"
+                content.play && !content.demo ? "bg-success/15 text-green-400" : "bg-warning/15 text-yellow-400"
               }`}
             >
               <span aria-hidden="true">●</span>
@@ -73,6 +75,28 @@ export default function GameDetail({ releases, content }: Props) {
           </div>
         </div>
       </section>
+
+      {/* The game: in the page or full screen */}
+      {content.play && (
+        <section
+          id="play"
+          aria-label={`Play ${content.name}`}
+          className="mx-auto max-w-5xl scroll-mt-24 px-4 pb-16 sm:px-8 sm:pb-20"
+        >
+          <GamePlayer
+            src={content.play.href}
+            name={content.name}
+            poster={content.keyArt.src}
+            buttonClass={theme.button}
+          />
+          {content.controls && (
+            <div id="how-to-play" className="mt-10 scroll-mt-24">
+              <h2 className="text-2xl font-bold text-ink sm:text-3xl">{content.controls.title}</h2>
+              <GameControls groups={content.controls.groups} />
+            </div>
+          )}
+        </section>
+      )}
 
       <GameShowcase releases={releases} content={content} intro={false} />
 

@@ -22,6 +22,8 @@ export type ProductCardItem = Pick<
  */
 export type ProductCardPlatforms = {
   badge: string;
+  /** Playable but unfinished: the badge keeps the "in development" color. */
+  demo?: boolean;
   releases: PlatformRelease[];
   comingSoon: string;
   label: string;
@@ -58,7 +60,7 @@ export default function ProductCard({ app, platforms }: Props) {
         {platforms ? (
           <span
             className={`inline-flex items-center gap-2 rounded-full px-4 py-1 text-sm font-medium ${
-              available ? "bg-success/15 text-green-400" : "bg-warning/15 text-yellow-400"
+              available && !platforms.demo ? "bg-success/15 text-green-400" : "bg-warning/15 text-yellow-400"
             }`}
           >
             <span aria-hidden="true">●</span>

@@ -39,10 +39,13 @@ export interface GameShowcaseContent {
   features: string[];
   /** A game that runs in the browser: the main button starts it. */
   play?: { href: string; label: string };
+  /** Playable but unfinished: the badge is not shown as a finished release. */
+  demo?: boolean;
   /** How to play, one group per device. */
   controls?: {
     title: string;
-    groups: { title: string; items: { input: string; action: string }[] }[];
+    /** `wide` groups take the full row; `touch` groups come first on phones. */
+    groups: { title: string; wide?: boolean; touch?: boolean; items: { input: string; action: string }[] }[];
   };
   videos?: {
     /** In-page anchor of the videos (without "#"). */
@@ -104,18 +107,19 @@ const zerogol: GameShowcaseContent = {
       {
         title: "On a PC",
         items: [
-          { input: "Mouse", action: "Turn the camera" },
-          { input: "W A S D", action: "Fly where you look" },
+          { input: "Move the mouse", action: "Turn the camera; you fly and shoot where you look" },
           { input: "Left mouse or F", action: "Hold to glide to the ball and charge, release to shoot" },
-          { input: "Q or middle mouse", action: "Pass" },
-          { input: "E or right mouse", action: "Steal the ball, or dodge when you have it" },
-          { input: "Shift", action: "Boost" },
+          { input: "Right mouse or E", action: "Steal the ball, or dodge when you have it" },
+          { input: "Middle mouse or Q", action: "Pass" },
+          { input: "W A S D", action: "Fly forward, left, back and right" },
           { input: "Space / C", action: "Up / down" },
-          { input: "P or Esc", action: "Pause" },
+          { input: "Shift", action: "Hold to boost" },
+          { input: "P or Esc", action: "Pause and free the mouse" },
         ],
       },
       {
         title: "On a phone (held sideways)",
+        touch: true,
         items: [
           { input: "Left thumb", action: "Fly" },
           { input: "Swipe on the right", action: "Turn the camera" },
@@ -124,6 +128,18 @@ const zerogol: GameShowcaseContent = {
           { input: "DASH", action: "Steal the ball, or dodge when you have it" },
           { input: "BOOST", action: "Fly faster" },
           { input: "UP / DOWN", action: "Climb or drop" },
+        ],
+      },
+      {
+        title: "Combinations",
+        wide: true,
+        items: [
+          { input: "W + Shift", action: "Chase the ball at full speed. Let go now and then so the boost refills." },
+          { input: "W + Space or C", action: "Climb or dive while flying forward to meet a high or low ball." },
+          { input: "Hold left mouse, aim, release", action: "The longer you hold, the harder the shot. Aim with the mouse while it charges." },
+          { input: "Q, fly on, left mouse", action: "Pass, keep flying at the goal and shoot when your teammate plays it back." },
+          { input: "E with the ball, then left mouse", action: "Dodge past the defender and shoot before the others close in." },
+          { input: "E, then Q", action: "Steal the ball and pass it on at once." },
         ],
       },
     ],
@@ -173,6 +189,103 @@ const zerogol: GameShowcaseContent = {
   detailLabel: "More About ZeroGol",
   card: {
     badge: "Play Free",
+    showcaseLabel: "View Showcase",
+  },
+};
+
+const matfall: GameShowcaseContent = {
+  slug: "matfall",
+  theme: "lantern",
+  name: "MATFALL",
+  anchor: "matfall",
+  eyebrow: "Demo · In development",
+  title: "MATFALL",
+  subtitle: "Pro Wrestling That Looks Real",
+  description:
+    "Step through the ropes into a match that looks like a live broadcast. Lock up, slam your rival, leap from the corner and hold on until she taps out. This is an early demo with one match-up: the game is still being built, and new moves will be added here as they are ready.",
+  keyArt: {
+    src: "/images/matfall/key-art.webp",
+    alt: "A red-haired wrestler leaping from the ropes at her blonde rival in a packed arena",
+  },
+  featuresTitle: "In the demo",
+  features: [
+    "One Full Match Against the Computer",
+    "Lock-Ups You Win by Tapping Fast",
+    "Body Slams for Both Wrestlers",
+    "Punches, Kicks and a Combo",
+    "Block or Dodge at the Right Moment",
+    "Leaps From the Ropes",
+    "Leg Lock and Arm Lock Submissions",
+    "A Referee Who Counts to Three",
+  ],
+  play: { href: "/play/matfall/index.html", label: "Play the Demo" },
+  demo: true,
+  controls: {
+    title: "How to Play",
+    groups: [
+      {
+        title: "On a PC",
+        items: [
+          { input: "Arrows or WASD", action: "Walk around the ring" },
+          { input: "Shift", action: "Hold to run" },
+          { input: "Space", action: "Grab your rival when you are close" },
+          { input: "X / V", action: "Punch / kick" },
+          { input: "F", action: "Defend when the ! appears over your rival" },
+          { input: "C", action: "Climb the ropes and leap" },
+          { input: "Drag with the mouse", action: "Turn your wrestler around while she stands still (Q / E do the same)" },
+          { input: "R", action: "New match" },
+        ],
+      },
+      {
+        title: "On a phone (held sideways)",
+        touch: true,
+        items: [
+          { input: "Left pad", action: "Walk around the ring" },
+          { input: "THROW", action: "Grab when you are close, then tap fast; also to get up or break free" },
+          { input: "PUNCH / KICK", action: "Strike" },
+          { input: "DEFEND", action: "Block or dodge when the ! appears" },
+          { input: "CLIMB", action: "Climb the ropes and leap" },
+          { input: "RUN", action: "Hold while walking" },
+        ],
+      },
+      {
+        title: "Combinations",
+        wide: true,
+        items: [
+          { input: "Space, then Space fast", action: "Grab, then tap as fast as you can: win the lock-up and you slam her, lose it and she slams you." },
+          { input: "Shift + arrow at her", action: "She charges back, you crash together and go straight into the lock-up with a bigger slam." },
+          { input: "X, then V or X", action: "Punch and follow it at once with a kick or another punch." },
+          { input: "F on orange", action: "Block: you take almost no damage." },
+          { input: "F on green, then X or V", action: "Dodge under the strike. She is open for a moment and your next hit counts double." },
+          { input: "C, then Space fast", action: "Leap onto her from the ropes, hook the leg and tap to make her give up." },
+          { input: "Space fast on the mat", action: "Get up before the count of three, or pull your arm free." },
+          { input: "F as her legs close", action: "Kick your way out of the arm lock early." },
+        ],
+      },
+    ],
+  },
+  gallery: {
+    title: "MATFALL gallery",
+    images: [
+      { src: "/images/matfall/leap.webp", alt: "Red-haired wrestler in the air above the ring, diving at her blonde rival", caption: "Off the ropes." },
+      { src: "/images/matfall/slam.webp", alt: "Red-haired wrestler lifting her rival before a body slam while the referee watches", caption: "Up, and then down: the body slam." },
+      { src: "/images/matfall/kick.webp", alt: "Red-haired wrestler landing a kick that doubles her rival over", caption: "A kick that lands." },
+      { src: "/images/matfall/count.webp", alt: "Referee on the mat counting one next to the fallen blonde wrestler", caption: "One... will she get up?" },
+      { src: "/images/matfall/leg-lock.webp", alt: "Red-haired wrestler holding a leg lock on the mat with a gold bar filling below", caption: "Hold the leg until she taps out." },
+      { src: "/images/matfall/winner.webp", alt: "Referee raising the arm of the smiling winner under the words Your rival taps out", caption: "The winner." },
+    ],
+  },
+  platforms: {
+    title: "Platforms",
+    description:
+      "The demo runs in the browser on a PC or a phone. A match downloads about 45 MB, so Wi-Fi is best. The wrestlers are invented characters, and the footage was made with AI.",
+    comingSoon: "In Development",
+    platformsLabel: "Platforms",
+  },
+  detailHref: "/games/matfall",
+  detailLabel: "More About MATFALL",
+  card: {
+    badge: "Demo · In Development",
     showcaseLabel: "View Showcase",
   },
 };
@@ -347,4 +460,4 @@ const neonBreak: GameShowcaseContent = {
   },
 };
 
-export const gameShowcases: GameShowcaseContent[] = [zerogol, woklume, neonBreak];
+export const gameShowcases: GameShowcaseContent[] = [zerogol, matfall, woklume, neonBreak];

@@ -57,6 +57,12 @@ const nextConfig: NextConfig = {
           { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
         ],
       })),
+
+      // MATFALL (public/play/matfall): frame files are named after their content.
+      {
+        source: "/play/matfall/f/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
     ];
   },
 };

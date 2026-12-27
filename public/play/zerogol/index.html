@@ -21,7 +21,7 @@
   </style>
   <script>window.ZG_PLATFORM = "web";</script>
   
-  <script src="portal.js?v=a783f1ee56"></script>
+  <script src="portal.js?v=98634be95f"></script>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
@@ -30,7 +30,7 @@
   <script>
     addEventListener('contextmenu', function (e) { e.preventDefault(); });
     addEventListener('keydown', function (e) { if (['ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', ' ', 'Tab'].indexOf(e.key) >= 0) e.preventDefault(); });
-    var canvas = document.getElementById('unity-canvas'), V = "?v=a783f1ee56";
+    var canvas = document.getElementById('unity-canvas'), V = "?v=98634be95f";
     var config = {
       dataUrl: "Build/WebGL.data.unityweb" + V, frameworkUrl: "Build/WebGL.framework.js.unityweb" + V, codeUrl: "Build/WebGL.wasm.unityweb" + V,
       streamingAssetsUrl: "StreamingAssets", companyName: "CipherRoot", productName: "ZeroGol", productVersion: "1.1",
@@ -46,6 +46,13 @@
     };
     document.body.appendChild(s);
     canvas.addEventListener('pointerdown', function () { canvas.focus(); });
+    // telefonda kendi sitemiz: ilk dokunuşta tam ekran + yatay (oyun siteleri kendi tam ekranını yönetir)
+    if (window.ZG_PLATFORM === 'web' && window.parent === window && matchMedia('(pointer: coarse)').matches && document.documentElement.requestFullscreen)
+      addEventListener('pointerup', function (e) {
+        if (e.pointerType !== 'touch' || document.fullscreenElement) return;
+        document.documentElement.requestFullscreen({ navigationUI: 'hide' })
+          .then(function () { return screen.orientation && screen.orientation.lock && screen.orientation.lock('landscape'); }).catch(function () { });
+      }, true);
   </script>
 </body>
 </html>

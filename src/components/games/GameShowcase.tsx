@@ -1,3 +1,4 @@
+import GameControls from "./GameControls";
 import Image from "next/image";
 import Link from "next/link";
 import YandexAd from "@/components/YandexAd";
@@ -72,7 +73,7 @@ export default function GameShowcase({ releases, content, embedded = false, intr
               <div className="mt-8 flex flex-col gap-4 sm:flex-row sm:flex-wrap">
                 {play && (
                   <a
-                    href={play.href}
+                    href={`${content.detailHref}#play`}
                     className={`inline-flex w-full items-center justify-center whitespace-nowrap rounded-xl ${theme.button} px-6 py-4 font-semibold text-ink transition  sm:w-auto`}
                   >
                     {play.label}
@@ -111,26 +112,11 @@ export default function GameShowcase({ releases, content, embedded = false, intr
 
         </div>
 
-        {/* Controls, on the detail page only */}
-        {controls && !intro && (
+        {/* Controls; on the detail page they are right under the game */}
+        {controls && intro && (
           <div className="mt-16 sm:mt-20">
             <h3 className="text-2xl font-bold text-ink sm:text-3xl">{controls.title}</h3>
-
-            <div className="mt-8 grid gap-6 lg:grid-cols-2">
-              {controls.groups.map((group) => (
-                <div key={group.title} className="rounded-2xl border border-line bg-card/70 p-6">
-                  <h4 className="text-lg font-semibold text-ink">{group.title}</h4>
-                  <dl className="mt-4 space-y-3 text-sm leading-6">
-                    {group.items.map((item) => (
-                      <div key={item.input} className="grid grid-cols-[9rem_1fr] gap-4">
-                        <dt className="font-semibold text-ink">{item.input}</dt>
-                        <dd className="text-ink-muted">{item.action}</dd>
-                      </div>
-                    ))}
-                  </dl>
-                </div>
-              ))}
-            </div>
+            <GameControls groups={controls.groups} />
           </div>
         )}
 

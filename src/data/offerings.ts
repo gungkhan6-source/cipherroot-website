@@ -128,6 +128,42 @@ export const offerings: CatalogItem[] = [
   },
 
   {
+    id: "matfall",
+    slug: "matfall",
+    name: "MATFALL: Wrestling Demo",
+    kind: "product",
+    category: "game",
+    tagline: "Pro Wrestling That Looks Real",
+    description:
+      "A wrestling match that looks like a TV broadcast, and you are in it. Early demo, playable free in your browser.",
+    longDescription:
+      "MATFALL is a pro wrestling game in development that looks like a live broadcast. Grab, slam, leap from the ropes and beat the count of three. An early demo with one match is playable free in your browser on a PC or a phone.",
+    image: "/images/matfall.webp",
+    seo: {
+      image: "/images/matfall/key-art.webp",
+    },
+    featured: true,
+    href: "/games/matfall",
+    // Early demo, still in development. The game is static: public/play/matfall
+    // (made by GuresOyunu/Kaynak/siteye_koy.py; run it again for every update).
+    releases: [
+      {
+        platform: "web",
+        label: "Web Browser",
+        status: "released",
+        storeUrl: "/play/matfall/index.html",
+        ctaLabel: "Play Demo",
+      },
+      {
+        platform: "android",
+        label: "Android",
+        status: "coming-soon",
+        ctaLabel: "In Development",
+      },
+    ],
+  },
+
+  {
     id: "woklume",
     slug: "woklume",
     name: "Woklume: Chinese Restaurant Simulator",
