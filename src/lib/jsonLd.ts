@@ -1,6 +1,7 @@
 import { siteConfig } from "./siteConfig";
 import type { Product } from "@/data/products";
 import type { Post } from "@/data/posts";
+import type { BookContent } from "@/content/book.content";
 import { digitalProducts } from "@/data/offerings";
 import type { PlatformType } from "@/types/catalog";
 
@@ -109,6 +110,40 @@ export function articleJsonLd(post: Post) {
       url: siteConfig.url,
       logo: `${siteConfig.url}${siteConfig.logo.src}`,
     },
+  };
+}
+
+export function bookJsonLd(book: BookContent) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Book",
+    name: book.title,
+    alternateName: book.subtitle,
+    description: book.metaDescription,
+    url: `${siteConfig.url}/book`,
+    image: `${siteConfig.url}${book.cover}`,
+    bookFormat: "https://schema.org/EBook",
+    numberOfPages: 80,
+    inLanguage: "en",
+
+    publisher: {
+      "@type": "Organization",
+      name: siteConfig.name,
+      url: siteConfig.url,
+    },
+
+    // An Offer only exists once the book can be bought.
+    ...(book.buyUrl
+      ? {
+          offers: {
+            "@type": "Offer",
+            price: book.price.replace("$", ""),
+            priceCurrency: "USD",
+            availability: "https://schema.org/InStock",
+            url: book.buyUrl,
+          },
+        }
+      : {}),
   };
 }
 

@@ -7,6 +7,7 @@ import YandexFloorAd from "../components/YandexFloorAd";
 import { ImmersiveHero } from "@/integrations/immersive";
 import Stats from "../components/Stats";
 import Products from "../components/Products";
+import BookSection from "../components/book/BookSection";
 import WhyCipherRoot from "../components/WhyCipherRoot";
 import LatestArticles from "../components/LatestArticles";
 import ServicesSection from "../components/ServicesSection";
@@ -34,6 +35,7 @@ export default function Home() {
       {moduleVisibility.stats && <Stats />}
       {moduleVisibility.services && <ServicesSection />}
       {visibleProducts.length > 0 && <Products />}
+      <BookSection />
       {moduleVisibility.portfolio && <PortfolioSection />}
       <WhyCipherRoot />
       {moduleVisibility.gallery && <GallerySection />}

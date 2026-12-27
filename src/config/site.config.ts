@@ -200,6 +200,7 @@ export const siteConfig: SiteConfig = {
   navigation: [
     { title: "Apps", href: "/apps" },
     { title: "Games", href: "/games" },
+    { title: "Book", href: "/book" },
     { title: "Services", href: "/services" },
     { title: "Portfolio", href: "/portfolio" },
     { title: "Blog", href: "/blog" },
@@ -229,6 +230,7 @@ export const siteConfig: SiteConfig = {
     resources: [
       { label: "Apps", href: "/apps" },
       { label: "Games", href: "/games" },
+      { label: "Book", href: "/book" },
       { label: "Services", href: "/services" },
       { label: "Portfolio", href: "/portfolio" },
       { label: "Blog", href: "/blog" },
