@@ -28,20 +28,20 @@
     #wk-weak button { font: 700 20px system-ui, sans-serif; color: #120402; background: #f7cf6a; border: 0; border-radius: 10px; padding: 14px 28px; }
   </style>
   <script>window.WK_PLATFORM = "web";</script>
-  <script src="portal.js?v=e59cc18eb7"></script>
+  <script src="portal.js?v=44d02872cc"></script>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
-  <div id="wk-rotate"><div class="phone"></div><div id="wk-rotate-text">Telefonu yan çevir<br>Rotate your phone</div></div>
+  <div id="wk-rotate"><div class="phone"></div><div id="wk-rotate-text">Rotate your phone</div></div>
   <div id="wk-weak"><div id="wk-weak-text"></div><button id="wk-weak-go"></button></div>
   <div id="wk-loading"><div id="wk-title">WOKLUME</div><div id="wk-bar"><div id="wk-fill"></div></div><div id="wk-error"></div></div>
   <script>
     (function () {
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=e59cc18eb7",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=e59cc18eb7",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=e59cc18eb7",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=44d02872cc",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=44d02872cc",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=44d02872cc",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Cipherroot Software",
         productName: "Woklume",
@@ -55,7 +55,7 @@
       if (mobile) {
         document.documentElement.classList.add('wk-mobile');
         var t = { ru: 'Поверните телефон', zh: '请横屏', tr: 'Telefonu yan çevir', en: 'Rotate your phone' };
-        var l = (navigator.language || 'en').slice(0, 2); document.getElementById('wk-rotate-text').textContent = t[l] || t.en;
+        var l = (window.WKPortal && window.WKPortal.name === 'web') ? 'en' : (navigator.language || 'en').slice(0, 2); document.getElementById('wk-rotate-text').textContent = t[l] || t.en;
         // the first touch: full screen, locked sideways (skip inside our own site's iframe — GamePlayer already handles fullscreen)
         if (!window.WKPortal || window.WKPortal.name !== 'web' || window.parent === window) {
           var goFull = function () {
@@ -70,7 +70,7 @@
       }
       var fill = document.getElementById('wk-fill');
       var script = document.createElement('script');
-      script.src = buildUrl + "/WebGL.loader.js?v=e59cc18eb7";
+      script.src = buildUrl + "/WebGL.loader.js?v=44d02872cc";
       script.onload = function () {
         // the portal SDK first (language, loading clock), then the game - a slow SDK is waited for a few seconds at most
         (window.WKPortal ? window.WKPortal.preInit() : Promise.resolve()).then(function () {
@@ -93,7 +93,7 @@
           ru: ['Этой игре нужно мощное устройство. На этом телефоне она может тормозить или закрыться. Лучше играть на компьютере.', 'Всё равно попробовать'],
           zh: ['此游戏需要性能较强的设备。在这部手机上可能运行缓慢或关闭。建议在电脑上玩。', '仍然尝试'],
         };
-        var wl = w[(navigator.language || 'en').slice(0, 2)] || w.en;
+        var wl = w[(window.WKPortal && window.WKPortal.name === 'web') ? 'en' : (navigator.language || 'en').slice(0, 2)] || w.en;
         document.getElementById('wk-weak-text').textContent = wl[0];
         var go = document.getElementById('wk-weak-go'); go.textContent = wl[1];
         document.getElementById('wk-weak').style.display = 'flex';
