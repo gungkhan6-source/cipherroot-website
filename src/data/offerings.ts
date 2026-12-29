@@ -173,24 +173,25 @@ export const offerings: CatalogItem[] = [
     description:
       "Run your own Chinese restaurant on the lake: cook in the wok, hire staff, serve guests and grow your business.",
     longDescription:
-      "Woklume is a 3D Chinese restaurant simulator. Order supplies, hire your team, cook classic dishes, serve your guests and grow a small dining hall into a famous restaurant. Coming soon to Google Play, the web and PC.",
+      "Woklume is a 3D Chinese restaurant simulator. Order supplies, hire your team, cook classic dishes, serve your guests and grow a small dining hall into a famous restaurant. Play free in your browser now; coming soon to Google Play and Windows PC.",
     image: "/images/woklume.webp",
     seo: {
       image: "/images/woklume/key-art.webp",
     },
     featured: true,
     href: "/games/woklume",
-    // None of these is released yet: no store URLs until a platform is live.
+    // The browser build is static: public/play/woklume (copied from F:/Woklume/Builds/Web/web).
     releases: [
-      {
-        platform: "android",
-        label: "Google Play",
-        status: "coming-soon",
-        ctaLabel: "Coming Soon",
-      },
       {
         platform: "web",
         label: "Web Browser",
+        status: "released",
+        storeUrl: "/play/woklume/index.html",
+        ctaLabel: "Play Free",
+      },
+      {
+        platform: "android",
+        label: "Google Play",
         status: "coming-soon",
         ctaLabel: "Coming Soon",
       },

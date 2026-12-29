@@ -43,10 +43,10 @@ export interface GamesPageContent extends ListingPageContent {
 export const gamesPageContent: GamesPageContent = {
   metaTitle: "Indie Games",
   metaDescription:
-    "Play ZeroGol, zero-gravity neon football, free in your browser, try the MATFALL wrestling demo, and explore indie games in development at CipherRoot Software: Woklume: Chinese Restaurant Simulator and Neon Break: 3D Multiplayer Pool.",
+    "Play ZeroGol and Woklume free in your browser, try the MATFALL wrestling demo, and explore indie games in development at CipherRoot Software including Neon Break: 3D Multiplayer Pool.",
   badge: "Games",
   title: "Indie Games",
-  description: "Play ZeroGol and the MATFALL wrestling demo free in your browser, and explore the games we are working on.",
+  description: "Play ZeroGol, Woklume and the MATFALL wrestling demo free in your browser, and explore the games we are working on.",
   heroCta: {
     label: "Explore games",
     href: "#games-list",

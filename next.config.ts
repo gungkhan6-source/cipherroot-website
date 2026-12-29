@@ -63,6 +63,21 @@ const nextConfig: NextConfig = {
         source: "/play/matfall/f/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
       },
+
+      // Woklume (public/play/woklume): Unity files are stored gzip-compressed, so the
+      // browser unpacks them itself. Their ?v= changes with every new build.
+      ...[
+        { file: "WebGL.data.unityweb", type: "application/octet-stream" },
+        { file: "WebGL.framework.js.unityweb", type: "application/javascript" },
+        { file: "WebGL.wasm.unityweb", type: "application/wasm" },
+      ].map(({ file, type }) => ({
+        source: `/play/woklume/Build/${file}`,
+        headers: [
+          { key: "Content-Encoding", value: "gzip" },
+          { key: "Content-Type", value: type },
+          { key: "Cache-Control", value: "public, max-age=31536000, immutable" },
+        ],
+      })),
     ];
   },
 };

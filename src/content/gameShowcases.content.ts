@@ -295,7 +295,7 @@ const woklume: GameShowcaseContent = {
   theme: "lantern",
   name: "Woklume",
   anchor: "woklume",
-  eyebrow: "Featured game",
+  eyebrow: "Play now in your browser",
   title: "WOKLUME",
   subtitle: "Chinese Restaurant Simulator",
   description:
@@ -315,6 +315,36 @@ const woklume: GameShowcaseContent = {
     "Guided Tutorials or Free Play",
     "Grow From Opening Day",
   ],
+  play: { href: "/play/woklume/index.html", label: "Play Free" },
+  controls: {
+    title: "How to Play",
+    groups: [
+      {
+        title: "On a PC",
+        items: [
+          { input: "W A S D / Arrows", action: "Walk around the restaurant, kitchen and garden" },
+          { input: "Mouse (click game)", action: "Look around; Esc releases the cursor" },
+          { input: "Left Shift", action: "Run" },
+          { input: "E", action: "Interact, pick up, open fridges, cook or serve" },
+          { input: "1 – 9", action: "Trigger the action buttons shown on screen" },
+          { input: "C", action: "Crouch to reach lower shelves" },
+          { input: "V", action: "Switch 1st / 3rd person camera (when playing staff)" },
+          { input: "Esc", action: "Release the cursor or open the pause menu" },
+        ],
+      },
+      {
+        title: "On a phone (held sideways)",
+        touch: true,
+        items: [
+          { input: "Left thumb", action: "Move with the on-screen joystick" },
+          { input: "Drag on the right", action: "Look around" },
+          { input: "Hand / Action button", action: "Pick up, cook, serve or open the Manager PC" },
+          { input: "Crouch", action: "Reach lower shelves" },
+          { input: "1st Cam", action: "Switch 1st / 3rd person camera (when playing staff)" },
+        ],
+      },
+    ],
+  },
   videos: {
     anchor: "woklume-videos",
     title: "Trailer and Development Videos",
@@ -378,14 +408,15 @@ const woklume: GameShowcaseContent = {
   },
   platforms: {
     title: "Platforms",
-    description: "Woklume has passed testing and is being prepared for release on these platforms.",
+    description:
+      "Woklume runs free in the browser on a PC or a strong phone. The first start downloads about 86 MB, so Wi-Fi and a desktop browser are recommended. Google Play and Windows / PC versions are coming soon.",
     comingSoon: "Coming Soon",
     platformsLabel: "Platforms",
   },
   detailHref: "/games/woklume",
   detailLabel: "More About Woklume",
   card: {
-    badge: "Coming Soon",
+    badge: "Play Free",
     showcaseLabel: "View Showcase",
   },
 };

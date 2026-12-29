@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, height=device-height, initial-scale=1.0, user-scalable=no, shrink-to-fit=yes">
+  <meta name="robots" content="noindex">
+  <link rel="canonical" href="https://www.cipherrootsoftware.com/games/woklume">
+  <link rel="icon" href="/favicon.ico">
+  <title>Woklume</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #120402; }
+    #unity-canvas { position: fixed; inset: 0; width: 100%; height: 100%; display: block; background: #120402; outline: none; touch-action: none; }
+    #wk-loading { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+      color: #f7cf6a; font: 600 22px/1.2 system-ui, sans-serif; background: radial-gradient(circle at 50% 40%, #4a0f08, #120402 70%); }
+    #wk-title { font-size: 44px; letter-spacing: 2px; }
+    #wk-bar { width: min(60vw, 420px); height: 12px; border-radius: 6px; background: #3a0c06; box-shadow: inset 0 0 0 2px #7a2414; overflow: hidden; }
+    #wk-fill { width: 0; height: 100%; background: linear-gradient(90deg, #d4472b, #f7cf6a); transition: width .2s; }
+    #wk-error { color: #ffd9c9; font-size: 16px; max-width: 80vw; text-align: center; display: none; }
+    /* phones held upright: the restaurant is played sideways */
+    #wk-rotate { position: fixed; inset: 0; z-index: 10; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: #120402; color: #f7cf6a; font: 600 22px/1.3 system-ui, sans-serif; text-align: center; padding: 24px; }
+    #wk-rotate .phone { width: 64px; height: 110px; border: 5px solid #f7cf6a; border-radius: 12px; animation: wk-turn 1.6s ease-in-out infinite; }
+    @keyframes wk-turn { 0%, 30% { transform: rotate(0deg); } 60%, 100% { transform: rotate(90deg); } }
+    @media (orientation: portrait) { html.wk-mobile #wk-rotate { display: flex; } }
+    /* phones with little memory: a word before the heavy download (on a 4 GB phone Chrome's GPU process timed out loading) */
+    #wk-weak { position: fixed; inset: 0; z-index: 20; display: none; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+      background: radial-gradient(circle at 50% 40%, #4a0f08, #120402 70%); color: #f7cf6a; font: 600 20px/1.35 system-ui, sans-serif; text-align: center; padding: 28px; }
+    #wk-weak button { font: 700 20px system-ui, sans-serif; color: #120402; background: #f7cf6a; border: 0; border-radius: 10px; padding: 14px 28px; }
+  </style>
+  <script>window.WK_PLATFORM = "web";</script>
+  <script src="portal.js?v=e59cc18eb7"></script>
+</head>
+<body>
+  <canvas id="unity-canvas" tabindex="-1"></canvas>
+  <div id="wk-rotate"><div class="phone"></div><div id="wk-rotate-text">Telefonu yan çevir<br>Rotate your phone</div></div>
+  <div id="wk-weak"><div id="wk-weak-text"></div><button id="wk-weak-go"></button></div>
+  <div id="wk-loading"><div id="wk-title">WOKLUME</div><div id="wk-bar"><div id="wk-fill"></div></div><div id="wk-error"></div></div>
+  <script>
+    (function () {
+      var buildUrl = "Build";
+      var config = {
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=e59cc18eb7",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=e59cc18eb7",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=e59cc18eb7",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "Cipherroot Software",
+        productName: "Woklume",
+        productVersion: "1.0.117",
+        showBanner: function (msg, type) { if (type === 'error') { var e = document.getElementById('wk-error'); e.textContent = msg; e.style.display = 'block'; } else console.warn(msg); },
+      };
+      // phones: render at a lighter resolution (the phone's own screen density makes the GPU work 2-3x harder)
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) config.devicePixelRatio = Math.min(window.devicePixelRatio || 1, 1.25);
+      var canvas = document.getElementById('unity-canvas');
+      var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent);
+      if (mobile) {
+        document.documentElement.classList.add('wk-mobile');
+        var t = { ru: 'Поверните телефон', zh: '请横屏', tr: 'Telefonu yan çevir', en: 'Rotate your phone' };
+        var l = (navigator.language || 'en').slice(0, 2); document.getElementById('wk-rotate-text').textContent = t[l] || t.en;
+        // the first touch: full screen, locked sideways (skip inside our own site's iframe — GamePlayer already handles fullscreen)
+        if (!window.WKPortal || window.WKPortal.name !== 'web' || window.parent === window) {
+          var goFull = function () {
+            var el = document.documentElement, req = el.requestFullscreen || el.webkitRequestFullscreen;
+            var p = req ? req.call(el) : null;
+            var lock = function () { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(function () { }); };
+            if (p && p.then) p.then(lock, function () { }); else lock();
+          };
+          window.addEventListener('pointerdown', goFull, { once: true });
+          window.addEventListener('touchend', goFull, { once: true });
+        }
+      }
+      var fill = document.getElementById('wk-fill');
+      var script = document.createElement('script');
+      script.src = buildUrl + "/WebGL.loader.js?v=e59cc18eb7";
+      script.onload = function () {
+        // the portal SDK first (language, loading clock), then the game - a slow SDK is waited for a few seconds at most
+        (window.WKPortal ? window.WKPortal.preInit() : Promise.resolve()).then(function () {
+          return createUnityInstance(canvas, config, function (p) {
+            fill.style.width = Math.round(p * 100) + '%';
+            if (window.WKPortal && window.WKPortal.progress) window.WKPortal.progress(p);
+          });
+        }).then(function (u) {
+          window.wkUnity = u;
+          document.getElementById('wk-loading').style.display = 'none';
+        }).catch(function (m) { var e = document.getElementById('wk-error'); e.textContent = m; e.style.display = 'block'; });
+      };
+      // a phone with 4 GB or less: say so first, load only when the player still wants to (Chrome reports the memory;
+      // other browsers do not - they just load)
+      var weak = mobile && navigator.deviceMemory && navigator.deviceMemory <= 4;
+      if (weak) {
+        var w = {
+          tr: ['Bu oyun güçlü bir cihaz ister. Bu telefonda yavaş çalışabilir ya da kapanabilir. En iyisi bilgisayarda oyna.', 'Yine de dene'],
+          en: ['This game needs a strong device. On this phone it may run slowly or close. It is best played on a computer.', 'Try anyway'],
+          ru: ['Этой игре нужно мощное устройство. На этом телефоне она может тормозить или закрыться. Лучше играть на компьютере.', 'Всё равно попробовать'],
+          zh: ['此游戏需要性能较强的设备。在这部手机上可能运行缓慢或关闭。建议在电脑上玩。', '仍然尝试'],
+        };
+        var wl = w[(navigator.language || 'en').slice(0, 2)] || w.en;
+        document.getElementById('wk-weak-text').textContent = wl[0];
+        var go = document.getElementById('wk-weak-go'); go.textContent = wl[1];
+        document.getElementById('wk-weak').style.display = 'flex';
+        // on the finger's touch, not on the click: the same touch turns the phone sideways and the button moves away under it
+        var started = false, startLoad = function () { if (started) return; started = true; document.getElementById('wk-weak').style.display = 'none'; document.body.appendChild(script); };
+        go.addEventListener('pointerdown', startLoad); go.addEventListener('click', startLoad);
+      } else document.body.appendChild(script);
+      // no right-click menu, no page scroll from the game's keys
+      canvas.addEventListener('contextmenu', function (e) { e.preventDefault(); });
+      window.addEventListener('keydown', function (e) { if ([32, 37, 38, 39, 40].indexOf(e.keyCode) >= 0) e.preventDefault(); });
+    })();
+  </script>
+</body>
+</html>

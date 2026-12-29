@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "413454645110",
+    "project_id": "woklume-chinese-restaurant",
+    "storage_bucket": "woklume-chinese-restaurant.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:413454645110:android:486189177703b5e0ca2c57",
+        "android_client_info": {
+          "package_name": "com.cipherroot.woklume"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCRanaf_1sOO6TqyilTXbwpWbOYyCzptkc"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

@@ -156,6 +156,6 @@ export const homeContent: HomeContent = {
     badge: "Download",
     title: "Download Our Products",
     description:
-      "Released apps are available on Google Play and the Microsoft Store, and ZeroGol and the MATFALL demo can be played free in your browser. Products still in development are marked Coming Soon.",
+      "Released apps are available on Google Play and the Microsoft Store, and ZeroGol, Woklume and the MATFALL demo can be played free in your browser. Products still in development are marked Coming Soon.",
   },
 };
