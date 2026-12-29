@@ -83,6 +83,11 @@ export default function GameDetail({ releases, content }: Props) {
           aria-label={`Play ${content.name}`}
           className="mx-auto max-w-5xl scroll-mt-24 px-4 pb-16 sm:px-8 sm:pb-20"
         >
+          {content.note && (
+            <p className="mb-6 rounded-2xl border border-warning/30 bg-warning/10 px-5 py-4 text-sm leading-6 text-yellow-200 sm:text-base">
+              {content.note}
+            </p>
+          )}
           <GamePlayer
             src={content.play.href}
             name={content.name}

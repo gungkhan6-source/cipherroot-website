@@ -39,6 +39,8 @@ export interface GameShowcaseContent {
   features: string[];
   /** A game that runs in the browser: the main button starts it. */
   play?: { href: string; label: string };
+  /** Optional early-access / release notice shown above the browser player. */
+  note?: string;
   /** Playable but unfinished: the badge is not shown as a finished release. */
   demo?: boolean;
   /** How to play, one group per device. */
@@ -316,6 +318,7 @@ const woklume: GameShowcaseContent = {
     "Grow From Opening Day",
   ],
   play: { href: "/play/woklume/index.html", label: "Play Free" },
+  note: "Early Web Release: Woklume has passed Google Play testing and is launching soon on Google Play. The game is still actively being polished — if you encounter any visual glitches, updates are on the way. Thanks for playing early!",
   controls: {
     title: "How to Play",
     groups: [
@@ -409,7 +412,7 @@ const woklume: GameShowcaseContent = {
   platforms: {
     title: "Platforms",
     description:
-      "Woklume runs free in the browser on a PC or a strong phone. The first start downloads about 86 MB, so Wi-Fi and a desktop browser are recommended. Google Play and Windows / PC versions are coming soon.",
+      "Woklume has passed Google Play testing and is coming soon to Google Play and Windows / PC. The browser version is an early release still receiving regular updates and visual fixes (about 86 MB on first load — Wi-Fi and a desktop browser are recommended).",
     comingSoon: "Coming Soon",
     platformsLabel: "Platforms",
   },
