@@ -28,7 +28,7 @@
     #wk-weak button { font: 700 20px system-ui, sans-serif; color: #120402; background: #f7cf6a; border: 0; border-radius: 10px; padding: 14px 28px; }
   </style>
   <script>window.WK_PLATFORM = "web";</script>
-  <script src="portal.js?v=44d02872cc"></script>
+  <script src="portal.js?v=04b4714966"></script>
 </head>
 <body>
   <canvas id="unity-canvas" tabindex="-1"></canvas>
@@ -39,13 +39,13 @@
     (function () {
       var buildUrl = "Build";
       var config = {
-        dataUrl: buildUrl + "/WebGL.data.unityweb?v=44d02872cc",
-        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=44d02872cc",
-        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=44d02872cc",
+        dataUrl: buildUrl + "/WebGL.data.unityweb?v=04b4714966",
+        frameworkUrl: buildUrl + "/WebGL.framework.js.unityweb?v=04b4714966",
+        codeUrl: buildUrl + "/WebGL.wasm.unityweb?v=04b4714966",
         streamingAssetsUrl: "StreamingAssets",
         companyName: "Cipherroot Software",
         productName: "Woklume",
-        productVersion: "1.0.117",
+        productVersion: "1.0.118",
         showBanner: function (msg, type) { if (type === 'error') { var e = document.getElementById('wk-error'); e.textContent = msg; e.style.display = 'block'; } else console.warn(msg); },
       };
       // phones: render at a lighter resolution (the phone's own screen density makes the GPU work 2-3x harder)
@@ -70,7 +70,7 @@
       }
       var fill = document.getElementById('wk-fill');
       var script = document.createElement('script');
-      script.src = buildUrl + "/WebGL.loader.js?v=44d02872cc";
+      script.src = buildUrl + "/WebGL.loader.js?v=04b4714966";
       script.onload = function () {
         // the portal SDK first (language, loading clock), then the game - a slow SDK is waited for a few seconds at most
         (window.WKPortal ? window.WKPortal.preInit() : Promise.resolve()).then(function () {
